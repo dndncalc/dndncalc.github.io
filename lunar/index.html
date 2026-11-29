@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>양력·음력 변환 계산기 - 음력 생일·윤달·요일 | 든든 생활계산기</title>
+<meta name="description" content="양력과 음력 날짜를 서로 바꾸고 요일을 확인하세요. 평달인지 윤달인지 모르면 두 날짜를 비교할 수 있어요. 한국천문연구원 자료 기준, 양력 1900~2050년.">
+<link rel="canonical" href="https://dndncalc.com/lunar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="양력·음력 변환 계산기 - 음력 생일·윤달·요일 | 든든 생활계산기">
+<meta property="og:description" content="양력과 음력 날짜를 서로 바꾸고 요일을 확인하세요. 평달인지 윤달인지 모르면 두 날짜를 비교할 수 있어요. 한국천문연구원 자료 기준, 양력 1900~2050년.">
+<meta property="og:url" content="https://dndncalc.com/lunar/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="든든 생활계산기">
+<meta property="og:image" content="https://dndncalc.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="든든 생활계산기 - 큰 글씨로 쉽게 계산하세요">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<!-- 애드센스 승인 후 여기에 광고 코드 넣기 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "양력 생일을 음력으로 어떻게 바꾸나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "‘양력 → 음력’을 고르고 태어난 해의 양력 연·월·일을 넣으세요. 결과에서 음력 날짜와 평달·윤달 여부를 확인할 수 있어요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "음력 6월 1일과 윤6월 1일은 같은 날인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "서로 다른 날이에요. 예를 들어 2025년 음력 평달 6월 1일은 양력 6월 25일, 윤6월 1일은 양력 7월 25일이에요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "음력 생일이 평달인지 윤달인지 모르면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "‘평달·윤달 모두’를 고르세요. 두 날짜가 모두 있으면 각각 보여 드려요. 어느 날을 실제 생일로 지내는지는 가족 기록이나 집안의 관례를 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "음력 30일이 없다고 나오면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "음력에는 29일로 끝나는 달이 있어요. 입력한 연도·평달·윤달이 맞는지 먼저 확인하세요. 그달에 30일이 없다면 이 계산기는 다른 날짜로 바꿔 보여 주지 않아요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "음력과 양력을 바꾸면 해가 달라질 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 2027년 양력 2월 6일은 아직 2026년 음력 12월 30일이에요. 음력 새해 첫날인 음력 1월 1일은 양력 1월 1일과 날짜가 달라요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 설날과 추석은 양력 며칠인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027년 설날 당일은 양력 2월 7일 일요일, 추석 당일은 9월 15일 수요일이에요. 설과 추석의 연휴는 당일 앞뒤까지 포함해요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2050년 음력 날짜는 모두 바꿀 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 이 계산기는 양력 2050년 12월 31일까지만 다뤄요. 이날은 음력 2050년 11월 18일이므로, 그 뒤 음력 날짜는 이 페이지에서 바꿀 수 없어요."
+      }
+    }
+  ]
+}
+</script>
+<style>
+.lunar-form{container-type:inline-size}.lunar-fields{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px}.lunar-fields>div{min-width:0}.lunar-fields input{width:100%;padding:0 8px}.lunar-form[hidden],.lunar-tool [hidden]{display:none!important}.lunar-quick{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}.lunar-quick button{font:inherit;font-size:.91rem;font-weight:650;color:var(--main);background:#fff;border:1px solid var(--main);border-radius:10px;min-height:44px;padding:7px 11px;cursor:pointer}.lunar-quick button:focus-visible{outline:3px solid var(--main);outline-offset:2px}.lunar-tool .lunar-big{font-size:clamp(1.15rem,5vw,1.8rem);line-height:1.46}.lunar-big span{display:block}.lunar-table{display:table;width:100%;table-layout:fixed}.lunar-table tbody{display:table-row-group}.lunar-table th,.lunar-table td{font-size:.9rem;padding:9px 7px;overflow-wrap:anywhere}.lunar-table th[scope=row]{text-align:left;font-weight:600}.lunar-table th:first-child{width:35%}.lunar-fig{margin:18px 0}.lunar-fig svg{display:block;margin:8px auto 0;max-width:470px;width:100%;background:#fff;border-radius:10px}.lunar-fig p{line-height:1.55}@container (min-width:580px){.lunar-fields{gap:16px}.lunar-fields input{padding:0 16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">든든 <span>생활계산기</span></a>
+<nav class="menu"><a href="/">전체 도구</a><a href="/guide/">생활 안내</a><a href="/about/">소개</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="crumb"><a href="/">홈</a> › <a href="/#cat-date">나이·날짜</a></div>
+<h1>양력·음력 변환 계산기</h1>
+<p class="lead">생일이나 제삿날이 양력으로 며칠인지 궁금할 때 써 보세요. 양력과 음력을 양쪽으로 바꿀 수 있고, 음력이 평달인지 윤달인지 모르면 두 날짜를 나란히 볼 수 있어요.</p>
+<section class="card tool lunar-tool" aria-label="양력과 음력 날짜 변환">
+<form class="lunar-form" id="lcForm" novalidate>
+<label for="lcMode">어떤 날짜를 알고 있나요?</label><select id="lcMode"><option value="solar">양력 → 음력</option><option value="lunar">음력 → 양력</option></select>
+<div class="lunar-fields" role="group" aria-label="바꿀 날짜"><div><label for="lcYear">연도</label><input id="lcYear" type="number" inputmode="numeric" required step="1" min="1900" max="2050"></div><div><label for="lcMonth">월</label><input id="lcMonth" type="number" inputmode="numeric" required step="1" min="1" max="12"></div><div><label for="lcDay">일</label><input id="lcDay" type="number" inputmode="numeric" required step="1" min="1" max="31"></div></div>
+<div id="lcLeapWrap" hidden><label for="lcLeap">평달인가요, 윤달인가요?</label><select id="lcLeap" disabled><option value="both">평달·윤달 모두</option><option value="0">평달</option><option value="1">윤달</option></select></div>
+<p class="src" id="lcRange">양력 1900년 1월 1일~2050년 12월 31일</p>
+<div class="lunar-quick" aria-label="빠른 입력"><button type="button" id="lcToday">오늘</button><button type="button" id="lcSeol">2027년 설날</button><button type="button" id="lcExample">2025년 윤달 예시</button></div>
+</form>
+<p class="note" id="lcError" role="status" hidden></p>
+<div class="result show" id="lcResult" data-autoscroll="live" aria-label="변환 결과" hidden>
+<div role="status" aria-atomic="true"><b id="lcLabel">변환한 날짜</b><p class="big lunar-big" id="lcBig"></p></div>
+<figure class="lunar-fig"><figcaption><b>음력 한 달에서 어느 날인지 보세요</b></figcaption>
+<svg id="lcDraw" viewBox="0 0 336 92" role="img" aria-label="음력 날짜 위치"></svg><p id="lcLine"></p></figure>
+<table class="lunar-table"><thead><tr><th scope="col">구분</th><th scope="col">날짜·요일</th></tr></thead><tbody id="lcRows"></tbody></table>
+</div>
+<noscript><p class="note">계산을 하려면 브라우저에서 자바스크립트를 켜 주세요. 아래 예시 표도 볼 수 있어요.</p></noscript>
+</section>
+<p class="note">한국 달력 기준이에요. 계산은 이 화면에서 이루어져 입력한 날짜를 서버로 보내지 않아요. 해외 달력이나 오래된 기록의 날짜를 확인할 때는 원래 쓰던 달력부터 확인하세요.</p>
+<section class="answer" aria-label="먼저 보는 답"><p class="answer-k">먼저 보는 답</p><ul>
+<li>큰 글씨가 바꾼 날짜예요. 괄호 속 요일은 양력과 음력이 가리키는 바로 그날의 요일이에요.</li>
+<li>평달과 윤달 결과가 둘 다 나오면, 아래 표에서 두 양력 날짜를 비교하세요. 예를 들어 2025년 음력 평달 6월 1일과 윤6월 1일은 30일 차이예요.</li>
+<li>음력 생일을 올해 달력에서 보려면 태어난 해가 아닌 <b>올해의 음력 연도</b>를 넣으세요. 양력으로 바꾼 결과가 다음 해에 나올 수도 있어요.</li></ul>
+<div class="btns"><a class="btn-out" href="https://astro.kasi.re.kr/life/pageView/8" target="_blank" rel="noopener">천문연구원 날짜 확인 ↗</a></div><p class="answer-date">자료 확인 2026-11-29 · 정부 기관 누리집은 새 창으로 열려요</p></section>
+<nav class="toc" aria-label="이 글의 차례"><p class="toc-k">이 글의 차례</p><ol><li><a href="#s1">양력과 음력, 어느 쪽에서 시작할까요?</a></li>
+<li><a href="#s2">평달과 윤달의 차이</a></li>
+<li><a href="#s3">음력 생일을 올해 양력으로 찾는 법</a></li>
+<li><a href="#s4">설날·추석과 연도 경계 예시</a></li>
+<li><a href="#s5">날짜가 나오는 원리와 계산 범위</a></li>
+<li><a href="#s6">자주 하는 실수와 주의할 점</a></li>
+<li><a href="#s7">함께 쓰면 좋은 계산기와 글</a></li><li><a href="#check">한 번 더 확인하세요</a></li><li><a href="#faq">자주 묻는 질문</a></li><li><a href="#refs">참고한 공식 자료</a></li></ol></nav>
+<h2 id="s1">양력과 음력, 어느 쪽에서 시작할까요?</h2>
+<p>달력에서 주로 보는 큰 숫자가 양력 날짜예요. 음력은 그 옆이나 아래에 작은 글씨로 적히기도 해요. 가족 달력에 생일이 표시돼 있는데 양력인지 음력인지 모르겠다면, 연도나 날짜를 바꾸기 전에 그 표시부터 확인해 보세요. 같은 ‘6월 1일’이라도 어느 달력에서 읽었는지에 따라 전혀 다른 날을 가리켜요.</p>
+<ol><li><b>아는 날짜가 양력이면:</b> ‘양력 → 음력’을 고르고 연·월·일을 넣어요. 태어난 날의 음력 날짜를 알고 싶다면 지금 나이나 올해가 아닌, 태어난 해의 양력 생년월일을 적어요. 예를 들어 양력 2027년 2월 7일을 넣으면 음력 2027년 1월 1일 평달이라고 나와요.</li>
+<li><b>아는 날짜가 음력이면:</b> ‘음력 → 양력’을 고른 뒤 기록에 적힌 음력 연·월·일과 평달·윤달을 넣어요. 양력으로 바꾼 날 옆에 요일이 함께 나와요. 모임 날짜를 달력에 옮길 때는 음력 원래 날짜가 적힌 줄과 양력 결과 줄을 구분해 보세요.</li>
+<li><b>입력한 날짜를 다시 보고 싶다면:</b> 결과 표의 양력과 음력 줄을 함께 읽어요. 화면의 막대는 음력 한 달을 나타내고 동그라미는 고른 날을 가리켜요. 오른쪽 끝에 적힌 숫자로 그달의 일수가 스물아홉인지 서른인지 바로 알 수 있어요.</li></ol>
+<p>‘오늘’을 누르면 한국 시각에서 오늘인 양력 날짜를 먼저 불러와요. 한국 밖에 있다면 현지에서 아직 어제여도 한국이 자정을 넘겼을 수 있어요. 특정 지역에서 남긴 기록을 살피는 중이라면 ‘오늘’ 값 대신 기록에 적힌 날짜를 직접 넣으세요.</p>
+<h2 id="s2">평달과 윤달의 차이</h2>
+<p>한국의 음력 달력은 달이 차고 기우는 흐름으로 달을 세고, 달력의 계절이 너무 밀리지 않도록 때때로 한 달을 더 넣어요. 그 덧붙인 달을 <b>윤달</b>, 원래 달을 <b>평달</b>이라고 해요. 윤달이 들어가면 앞 달의 번호를 한 번 더 써요. 그래서 어떤 해에는 6월이 끝난 뒤 7월로 바로 넘어가지 않고 ‘윤6월’이 먼저 와요.</p>
+<p>2025년을 예로 볼까요? 음력 평달 6월 1일은 양력 6월 25일 수요일에 시작했어요. 평달 6월은 30일이고, 바로 뒤 윤6월 1일은 양력 7월 25일 금요일이에요. 기록에 ‘2025년 음력 6월 1일’만 있고 윤달 표시가 빠졌는지 확실하지 않다면 ‘평달·윤달 모두’를 골라 비교해 보세요. 두 날짜가 30일 떨어져 있다는 것을 그림과 한 줄 풀이에서 확인할 수 있어요.</p>
+<p>평달과 윤달의 길이가 같다고 보고 날짜를 옮기면 틀릴 수 있어요. 위 예에서 윤6월은 29일까지였어요. ‘평달·윤달 모두’를 고르고 6월 30일을 넣으면, 실제로 있는 평달 결과 하나만 나타나요. 윤달만 골랐을 때 해당 날짜가 없으면 오류 문구가 나오며, 평달 날짜나 다음 달 1일로 넘겨 계산하지 않아요.</p>
+<p>양력에서 말하는 <b>윤년</b>은 2월 29일이 들어가는 해를 뜻해요. 음력의 윤달은 하루를 늘리는 일이 아니라 그해 음력 달력에 한 달을 더하는 일이에요. 양력 2월 29일을 입력할 때는 달력 선택을 양력으로, 음력 기록에 ‘윤2월’이라고 적혀 있다면 달력 선택을 음력으로 맞추고 윤달을 고르세요.</p>
+<h2 id="s3">음력 생일을 올해 양력으로 찾는 법</h2>
+<ol><li><b>태어난 날의 음력 월일을 찾아요.</b> 원래 기록이 양력이라면 먼저 그 생년월일을 음력으로 바꿔 보세요. 음력 월·일과 윤달 표시를 따로 메모해 두면 내년에도 다시 쓸 수 있어요. 가족이 지켜 온 생일 날짜를 이미 안다면 그 날짜에서 시작하면 돼요.</li>
+<li><b>생일을 지낼 음력 해를 적어요.</b> ‘음력 → 양력’으로 바꾸고 기념할 해의 숫자, 앞 단계에서 확인한 음력 월·일을 넣으세요. 출생 연도를 그대로 두면 태어난 날의 양력 날짜를 다시 보는 셈이에요. 음력 11월이나 12월 생일은 양력으로 새해가 된 뒤에 돌아올 수도 있어요.</li>
+<li><b>양력 달력에 옮기기 전에 같이 봐요.</b> 결과에 나온 연도와 요일을 확인하고, 휴대폰 달력에 양력 일정으로 적으세요. 올해 달력에만 쓸 날짜라면 매년 같은 양력 날짜로 반복되도록 설정하지 않도록 주의하세요. 다음 해에는 다시 변환해 가족과 날짜를 맞추면 돼요.</li></ol>
+<p>가령 음력 평달 8월 15일을 해마다 기념한다고 가정해 볼게요. 음력 2026년 8월 15일은 양력 2026년 9월 25일이고, 2027년의 같은 음력 날은 양력 9월 15일이에요. 음력 월일이 그대로여도 양력에서 주말인지 평일인지부터 달라질 수 있어요. 미리 표를 보거나 약속을 옮길 때 연월일과 요일을 같이 보는 이유예요.</p>
+<p>윤달에 태어났는데 올해 같은 윤달이 없거나, 음력 30일 생일인데 올해 그달이 29일로 끝나는 경우도 있어요. 어느 날에 기념할지는 집안에서 지켜 온 방식에 따라 정할 일이에요. 계산기는 그해 달력에 날짜가 있는지 알려 드려요. 제삿날이나 기일도 기록 날짜와 실제로 모이는 날이 같은지 먼저 가족에게 물어보세요.</p>
+<h2 id="s4">설날·추석과 연도 경계 예시</h2>
+<p>설날은 음력 1월 1일, 추석은 음력 8월 15일이에요. 표의 날짜는 당일이며, 그해 정해진 연휴 전체를 뜻하지는 않아요. 양력으로 새해가 됐어도 설날 전이라면 음력 연도가 아직 전해일 수 있다는 점을 설날 전날과 설날 줄에서 확인해 보세요.</p>
+<table class="lunar-table"><thead><tr><th scope="col">확인할 날</th><th scope="col">음력 날짜</th><th scope="col">양력 날짜</th></tr></thead><tbody>
+<tr><th scope="row">2026년 추석</th><td>2026년 8월 15일</td><td>9월 25일 (금)</td></tr>
+<tr><th scope="row">설날 전날</th><td>2026년 12월 30일</td><td>2027년 2월 6일 (토)</td></tr>
+<tr><th scope="row">2027년 설날</th><td>2027년 1월 1일</td><td>2월 7일 (일)</td></tr>
+<tr><th scope="row">2027년 추석</th><td>2027년 8월 15일</td><td>9월 15일 (수)</td></tr>
+</tbody></table>
+<p>2027년 월력요항에는 설 연휴가 2월 6일부터 8일까지, 대체공휴일이 2월 9일로 나와요. 추석 연휴는 9월 14일부터 16일까지예요. 명절 당일을 알고 싶다면 위 계산기, 며칠 쉬는지 확인하려면 <a href="/holidays-2027/">2027년 공휴일·대체공휴일 달력</a>을 보세요.</p>
+<h2 id="s5">날짜가 나오는 원리와 계산 범위</h2>
+<p>한국천문연구원이 공개한 ‘특정 음력일 찾기’에서 음력 각 달의 1일이 어느 양력 날짜인지, 그 달이 29일인지 30일인지 확인했어요. 이 자료로 양력 1900년 1월 1일부터 2050년 12월 31일까지 이어지는 월초 표를 만들었어요. 기간 안의 첫날과 마지막 날, 윤달이 들어간 달과 설날이 든 달 등은 연구원의 월별 표와도 대조했어요.</p>
+<p>음력에서 양력으로 갈 때는 해당 음력 달의 첫날에 ‘입력한 일에서 1을 뺀 날 수’를 더해요. 예를 들어 윤6월 1일이 양력 2025년 7월 25일이면, 윤6월 10일은 거기에 9일을 더한 8월 3일이에요. 거꾸로 양력 8월 3일을 넣으면 그날이 속한 음력 달을 찾고, 첫날에서 9일 지났으므로 음력 10일이라고 표시해요. 양력에서 달이 바뀌어도 음력 달이 꼭 그날 함께 바뀌는 건 아니에요.</p>
+<p>양력 범위를 음력으로 읽으면 첫날은 <b>1899년 12월 1일</b>, 마지막 날은 <b>2050년 11월 18일</b>이에요. 마지막 음력 달의 막대는 달 전체 길이를 보여 주지만, 계산 범위 밖으로 밀리는 날짜는 결과에 표시하지 않아요. 예를 들어 음력 2050년 11월 19일은 한 달 안에 있는 날이어도 이 계산기의 양력 범위를 넘어요. 오래된 날짜는 천문연구원 변환 화면에서 확인하세요. 향후 공휴일 지정 여부는 날짜 변환 자료만으로 알 수 없어요.</p>
+<h2 id="s6">자주 하는 실수와 주의할 점</h2>
+<ul><li><b>연도 없이 적어 둔 날짜:</b> 양력과 음력을 바꾸려면 원래 달력의 해까지 필요해요. ‘음력 10월 20일’이라고만 메모했다면 어느 해의 날짜인지 정한 뒤 변환하세요. 해에 따라 그 음력 달의 시작일과 두 달력의 날짜 차이가 달라요.</li>
+<li><b>있을 것 같은 날짜:</b> 양력 4월 31일이나 평년의 2월 29일은 없어요. 음력 달은 스물아홉 또는 서른 날이어서 31일은 없고, 윤달도 해마다 같은 번호로 오지 않아요. 칸에 입력했다고 해서 달력에 있는 날짜는 아니니 화면 안내를 확인하세요.</li>
+<li><b>작은 글씨를 놓친 기록:</b> 종이 달력의 ‘윤’, 문서의 ‘閏’ 같은 표시를 살펴보세요. 평달로 바꾼 결과와 윤달로 바꾼 결과 중 어느 것이 맞는지는 계산이 정해 줄 수 없어요. 오래된 날짜를 증빙해야 한다면 원문을 보관하고 천문연구원 자료나 해당 기관에도 확인하세요.</li>
+<li><b>지역이 다른 달력:</b> 이 페이지는 한국 음력과 양력 사이를 바꿔 줘요. 해외 음력 달력에서 날짜가 다르게 적혀 있다면 그 달력의 기준을 따로 살펴보세요. 두 자료의 값이 다를 때는 날짜가 쓰인 지역과 기록 종류부터 확인하는 편이 좋아요.</li></ul>
+<h2 id="s7">함께 쓰면 좋은 계산기와 글</h2>
+<ul><li><a href="/zodiac/">띠 계산기</a>: 음력으로 기록된 생일을 여기서 양력으로 바꾼 다음 넣어 보세요. 양력 1월이나 2월에 태어났다면 그해 설날 앞뒤 날짜도 함께 확인할 수 있어요.</li>
+<li><a href="/age/">만 나이 계산기</a>: 양력으로 바꾼 생년월일을 알아냈다면, 그 날짜를 넣어 만 나이와 다음 양력 생일을 볼 수 있어요.</li>
+<li><a href="/date/">날짜 계산기</a>: 변환한 날까지 며칠 남았는지, 모임 날짜에서 며칠 앞당기면 되는지 셀 때 써요.</li>
+<li><a href="/holidays-2027/">2027년 공휴일·대체공휴일 달력</a>: 설·추석 당일뿐 아니라 연휴 첫날과 마지막 날, 대체공휴일까지 확인해요.</li></ul>
+<h2 id="check">한 번 더 확인하세요</h2><div class="checklist" data-check><p class="check-help">눌러서 하나씩 체크해 보세요. 체크한 내용은 어디에도 저장되지 않고, 화면을 닫으면 지워져요.</p>
+<label class="ck"><input type="checkbox"><span>원래 날짜가 양력인지 음력인지 살펴봤나요?</span></label>
+<label class="ck"><input type="checkbox"><span>음력 기록에 윤달이라고 적혀 있는지 확인했나요?</span></label>
+<label class="ck"><input type="checkbox"><span>결과를 달력에 쓰기 전에 양력 연도와 요일을 확인했나요?</span></label>
+<label class="ck"><input type="checkbox"><span>중요한 날짜라면 공식 자료나 원래 기록과도 대조했나요?</span></label><p class="check-count" aria-live="polite"></p></div>
+<h2 id="faq">자주 묻는 질문</h2><dl class="faq"><dt>양력 생일을 음력으로 어떻게 바꾸나요?</dt><dd>‘양력 → 음력’을 고르고 태어난 해의 양력 연·월·일을 넣으세요. 결과에서 음력 날짜와 평달·윤달 여부를 확인할 수 있어요.</dd>
+<dt>음력 6월 1일과 윤6월 1일은 같은 날인가요?</dt><dd>서로 다른 날이에요. 예를 들어 2025년 음력 평달 6월 1일은 양력 6월 25일, 윤6월 1일은 양력 7월 25일이에요.</dd>
+<dt>음력 생일이 평달인지 윤달인지 모르면 어떻게 하나요?</dt><dd>‘평달·윤달 모두’를 고르세요. 두 날짜가 모두 있으면 각각 보여 드려요. 어느 날을 실제 생일로 지내는지는 가족 기록이나 집안의 관례를 확인하세요.</dd>
+<dt>음력 30일이 없다고 나오면 어떻게 하나요?</dt><dd>음력에는 29일로 끝나는 달이 있어요. 입력한 연도·평달·윤달이 맞는지 먼저 확인하세요. 그달에 30일이 없다면 이 계산기는 다른 날짜로 바꿔 보여 주지 않아요.</dd>
+<dt>음력과 양력을 바꾸면 해가 달라질 수 있나요?</dt><dd>네. 2027년 양력 2월 6일은 아직 2026년 음력 12월 30일이에요. 음력 새해 첫날인 음력 1월 1일은 양력 1월 1일과 날짜가 달라요.</dd>
+<dt>2027년 설날과 추석은 양력 며칠인가요?</dt><dd>2027년 설날 당일은 양력 2월 7일 일요일, 추석 당일은 9월 15일 수요일이에요. 설과 추석의 연휴는 당일 앞뒤까지 포함해요.</dd>
+<dt>2050년 음력 날짜는 모두 바꿀 수 있나요?</dt><dd>아니요. 이 계산기는 양력 2050년 12월 31일까지만 다뤄요. 이날은 음력 2050년 11월 18일이므로, 그 뒤 음력 날짜는 이 페이지에서 바꿀 수 없어요.</dd></dl>
+<h2 id="refs">참고한 공식 자료</h2><ol class="refs"><li><a href="https://astro.kasi.re.kr/life/pageView/8" target="_blank" rel="noopener">한국천문연구원 「음양력변환계산」(특정 음력일 찾기)</a> <small>(2026-11-29 확인)</small></li>
+<li><a href="https://astro.kasi.re.kr/kor/life/pageView/5" target="_blank" rel="noopener">한국천문연구원 「월별음양력」</a> <small>(2026-11-29 확인)</small></li>
+<li><a href="https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?mno=sub01_01_04&amp;plcyBrfNo=431" target="_blank" rel="noopener">우주항공청 「2027년 월력요항」 발표</a> <small>(2026-11-29 확인)</small></li>
+<li><a href="https://encykorea.aks.ac.kr/Article/E0042264" target="_blank" rel="noopener">한국학중앙연구원 한국민족문화대백과사전 「윤달」</a> <small>(2026-11-29 확인)</small></li></ol>
+<div class="edit-info"><p class="edit-k">작성·수정 안내</p><ul>
+<li>처음 쓴 날과 마지막 수정: 2026-11-29 (양방향 변환과 평달·윤달 비교를 만들었어요.)</li>
+<li>자료 확인 2026-11-29: 천문연구원 공개 달력과 우주항공청 발표를 확인했어요.</li>
+<li>공식 자료를 참고해 쉬운 말로 직접 다시 정리했어요. 글을 쓰고 다듬을 때 AI 작성 보조 도구를 사용했고, 숫자와 기준은 공식 자료와 하나씩 대조했어요.</li>
+<li>집안의 생일·기일 관례나 기록에 사용된 달력이 다르면 지내는 날짜도 다를 수 있어요. 중요한 날짜라면 원래 기록과 공식 자료를 확인하세요.</li>
+<li>든든 생활계산기는 정부 기관과 관계없는 독립 사이트예요. <a href="/editorial/">편집 원칙 보기</a></li></ul></div>
+<div class="report"><b>내용이 바뀌었거나 오류가 있나요?</b><p>어떤 날짜에서 어긋났는지 알려 주세요. 공식 자료를 대조해 바로잡을게요.</p><a class="btn-out" href="/contact/">오류·변경 알리기</a></div>
+<script>
+
+// 한국천문연구원 월초·월 길이 자료(2026-11-29). 0/1 = 평달 29/30일, 2/3 = 윤달 29/30일.
+// 첫 항목은 음력 1899년 12월 1일 = 양력 1900년 1월 1일. 마지막 월은 양력 범위에서 잘라 씀.
+const lcData='10100101121101010010101110101001010111010102100110111010010011011011001010101103010101010101011010101001101011010120101011101010010101110101001201101110100100110111010010010111011201010011011010101010101011010101021011011010100101011101010010121101101001001101110100100101110110210010110110101010011010110101001011210110101001010110110100101011011012010011011101001001011101100120101101110010010101110101001010110130101001010110110101001010110110100301010111010010010111011001003011011100100101011101010010101101103001010101101101001010101101101001030101101100100101110110010010110111201001010111010100101011101010210101101101001010101101010101010103101010101001101101100100101101110030010101110101001010111010100121011011010010101011010101010101011210101010101011010101001011011010102101011101010010101110101001001110112100100110110110010101011010121010101010110101010011010110101001210111010100101011101010010011101101201001101110100100101110101012100110110101010011010110101010010130110101001010110110100100110111010210011011101001001011101100100121101101010010101101101010010110121101010010101101101001010110110100120110111010010010111011001001011011210100101011101010010101101101210010101101011010010101101101001021101110100100101110110010010110111021001010111010100101011011010010101211010101010101011011001010101211011001001011101100100101101110012010101110101001010110110100101010131010010101011010101010101010112101010010111010101001011011010102101011101010010101110101001010110112100101010110101010101010110101010121010110101010010110110101001210111010100101011101010010011101101201001101101100100110101101010101012101101010100101101101010010101112101001010111010100100110111010030011011101001001011101010100101101121010100101101101010100101101101012010101101101001001101110100102101111010010010111011001001011011030100101011011010100101011011010100301011011';
+const lcN=(y,m,d)=>Date.UTC(y,m-1,d)/86400000;
+const lcMin=lcN(1900,1,1),lcMax=lcN(2050,12,31);
+const lcMonths=[],lcByMonth=new Map();
+for(let i=0,y=1899,m=11,start=lcMin;i<lcData.length;i++){
+  const v=Number(lcData[i]),leap=v>=2,len=29+v%2;
+  if(!leap&&++m===13){y++;m=1;}
+  const month={y,m,leap,len,start},key=y+'-'+m;
+  lcMonths.push(month); if(!lcByMonth.has(key))lcByMonth.set(key,[]);
+  lcByMonth.get(key).push(month); start+=len;
+}
+const lcDate=n=>new Date(n*86400000);
+const lcWeek=n=>'일월화수목금토'[lcDate(n).getUTCDay()]+'요일';
+function lcPick(mode,y,m,d,leap='both'){
+  if(![y,m,d].every(Number.isInteger))return {error:'연도, 월, 일을 모두 숫자로 넣어 주세요.'};
+  const solar=mode==='solar';
+  if(y<(solar?1900:1899)||y>2050)return {error:solar?'양력 연도는 1900~2050년을 넣어 주세요.':'음력 연도는 1899~2050년을 넣어 주세요. 시작·마지막 달의 날짜 범위도 확인하세요.'};
+  if(m<1||m>12||d<1||d>(solar?31:30))return {error:'월은 1~12, 일은 '+(solar?'1~31':'1~30')+' 사이로 넣어 주세요.'};
+  if(solar){
+    const n=lcN(y,m,d),date=lcDate(n);
+    if(date.getUTCMonth()!==m-1||date.getUTCDate()!==d)return {error:'양력 달력에 없는 날짜예요. 그달의 마지막 날을 확인해 주세요.'};
+    let left=0,right=lcMonths.length-1;
+    while(left<right){const mid=Math.ceil((left+right)/2); if(lcMonths[mid].start<=n)left=mid;else right=mid-1;}
+    const month=lcMonths[left];
+    return {items:[{month,n,d:n-month.start+1}]};
+  }
+  const all=lcByMonth.get(y+'-'+m)||[];
+  if(!all.length)return {error:'이 음력 달은 계산 범위 밖이에요. 아래의 날짜 범위나 천문연구원 변환기를 확인해 주세요.'};
+  const candidates=all.filter(x=>leap==='both'||Number(x.leap)===Number(leap));
+  if(!candidates.length)return {error:'음력 '+y+'년에 윤'+m+'월은 없어요. 평달을 확인해 보세요.'};
+  const valid=candidates.filter(x=>d<=x.len);
+  if(!valid.length)return {error:'선택한 음력 달은 '+candidates[0].len+'일까지예요. 날짜를 확인해 주세요.'};
+  const items=valid.map(month=>({month,d,n:month.start+d-1})).filter(a=>a.n>=lcMin&&a.n<=lcMax);
+  if(!items.length)return {error:'양력으로 바꾸면 이 계산기의 날짜 범위를 벗어나요. 천문연구원 자료를 확인해 주세요.'};
+  return {items,note:candidates.length>items.length?'이 음력 일자는 '+(items[0].month.leap?'윤달':'평달')+'에서만 계산돼요.':''};
+}
+function lcNames({month,n,d}){
+  const t=lcDate(n);
+  return {s:t.getUTCFullYear()+'년 '+(t.getUTCMonth()+1)+'월 '+t.getUTCDate()+'일',l:month.y+'년 '+(month.leap?'윤':'')+month.m+'월 '+d+'일',k:month.leap?'윤달':'평달',w:lcWeek(n)};
+}
+
+const lcGet=id=>document.getElementById(id);
+function lcDrawChart(items){
+  const fig=lcGet('lcDraw'), ns='http://www.w3.org/2000/svg';
+  const add=(tag,attrs,text)=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);if(text)node.textContent=text;fig.append(node);};
+  const txt=(x,y,text,anchor='start',weight=500)=>add('text',{x,y,'text-anchor':anchor,fill:'#203c34','font-size':17,'font-weight':weight},text);
+  fig.replaceChildren();fig.setAttribute('viewBox','0 0 336 '+(items.length*77+10));
+  fig.setAttribute('aria-label',items.map(a=>lcNames(a).k+' '+a.month.m+'월 '+a.d+'일, 그달은 '+a.month.len+'일').join(' / '));
+  for(const [i,a] of items.entries()){
+    const {month,d}=a, y=20+i*77, left=24,dx=9.85,x=left+(d-1)*dx,right=left+(month.len-1)*dx;
+    const color=month.leap?'#805012':'#0b6e4f';
+    txt(left,y+7,(month.leap?'윤'+month.m+'월':'평달 '+month.m+'월'),'start',700);
+    txt(312,y+7,'선택 '+d+'일','end',700);
+    add('line',{x1:left,x2:right,y1:y+27,y2:y+27,stroke:month.leap?'#f4dfba':'#d2e8dc','stroke-width':12,'stroke-linecap':'round'});
+    add('line',{x1:left,x2:x,y1:y+27,y2:y+27,stroke:color,'stroke-width':4,'stroke-linecap':'round'});
+    add('circle',{cx:x,cy:y+27,r:7.4,fill:color,stroke:'#fff','stroke-width':2});
+    txt(15,y+54,'1일'); txt(321,y+54,month.len+'일','end');
+  }
+}
+function lcUpdate(){
+  const mode=lcGet('lcMode').value, solar=mode==='solar';
+  const year=lcGet('lcYear'),month=lcGet('lcMonth'),day=lcGet('lcDay');
+  year.min=solar?'1900':'1899';day.max=solar?'31':'30';
+  lcGet('lcLeapWrap').hidden=solar;lcGet('lcLeap').disabled=solar;
+  lcGet('lcRange').textContent=solar?'양력 1900년 1월 1일~2050년 12월 31일':'음력 1899년 12월 1일~2050년 11월 18일';
+  const {items,error,note}=lcPick(mode,year.valueAsNumber,month.valueAsNumber,day.valueAsNumber,lcGet('lcLeap').value);
+  const result=lcGet('lcResult'),err=lcGet('lcError');
+  err.hidden=!error;result.hidden=!!error;
+  if(error){err.textContent=error;return false;}
+  err.textContent='';
+  lcGet('lcLabel').textContent=solar?'음력 날짜':items.length===2?'양력 날짜 두 가지':'양력 날짜';
+  lcGet('lcBig').replaceChildren(...items.map(a=>{
+    const v=lcNames(a), span=document.createElement('span');
+    span.textContent=solar?v.l+' ('+v.k+', '+v.w+')':v.s+' ('+v.w+(items.length===2?', '+v.k:'')+')'; return span;
+  }));
+  lcDrawChart(items);
+  const a=items[0],name=lcNames(a);
+  lcGet('lcLine').textContent=items.length===2
+    ?'평달과 윤달의 '+a.d+'일은 양력에서 '+(items[1].n-a.n)+'일 차이예요.'
+    :name.l+'은 '+a.month.len+'일짜리 '+name.k+'의 '+a.d+'번째 날이에요.'+(note?' '+note:'');
+  const rows=items.flatMap(t=>{const v=lcNames(t);return [[items.length===2?v.k+'의 양력':'양력',v.s+' ('+v.w+')'],[items.length===2?v.k+'의 음력':'음력',v.l+' ('+v.k+')'],[items.length===2?v.k+' 길이':'음력 달 길이',t.month.len+'일 중 '+t.d+'번째 날']];});
+  lcGet('lcRows').replaceChildren(...rows.map(([k,v])=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=k;td.textContent=v;tr.append(th,td);return tr;}));
+  return true;
+}
+function lcSet(mode,y,m,d,leap='both'){
+  for(const [id,v] of Object.entries({lcMode:mode,lcYear:y,lcMonth:m,lcDay:d,lcLeap:leap}))lcGet(id).value=v;
+  lcUpdate();
+}
+function lcToday(){
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(a=>[a.type,Number(a.value)]));
+  if(parts.year<1900||parts.year>2050)lcSet('solar',2027,2,7);else lcSet('solar',parts.year,parts.month,parts.day);
+}
+lcGet('lcForm').addEventListener('input',lcUpdate);
+lcGet('lcForm').addEventListener('submit',e=>{e.preventDefault();lcUpdate();});
+lcGet('lcToday').addEventListener('click',lcToday);
+lcGet('lcSeol').addEventListener('click',()=>lcSet('solar',2027,2,7));
+lcGet('lcExample').addEventListener('click',()=>lcSet('lunar',2025,6,1));
+lcToday();
+
+</script>
+</div></main>
+<footer><div class="wrap">
+<div><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a><a href="/editorial/">편집 원칙</a></div>
+<p>든든 생활계산기의 계산 결과는 참고용이에요. 중요한 날짜는 공식 자료에 한 번 더 맞춰 보세요.</p>
+<p>© 2026 든든 생활계산기</p>
+</div></footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
