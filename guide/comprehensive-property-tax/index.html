@@ -189,7 +189,7 @@ function cpDraw(t,d){
    tx(sx(1500000),178,'한 번에','middle','#43534b')+tx(sx(4500000),178,'300만 넘는 돈','middle','#43534b')+tx(sx(8000000),178,'절반까지','middle','#43534b')+
    '<path d="M'+px+' 124v24" stroke="#c0392b" stroke-width="3"/>'+(t>max?tx(317,121,'1,000만 원 넘음 →','end','#c0392b','700'):'')+'</g>';
   svg.innerHTML=g;
-  svg.setAttribute('aria-label','고지서 합계 '+cpWon(t)+'. 12월 15일까지 '+cpWon(d.now)+(d.ok?', 2027년 6월 15일까지 최대 '+cpWon(d.later)+'을 나눠 낼 수 있어요.':'를 한 번에 내요. 300만 원 이하라 분납할 수 없어요.'));
+  svg.setAttribute('aria-label','고지서 합계 '+cpWon(t)+'. 12월 15일까지 '+cpWon(d.now)+(d.ok?', 2027년 6월 15일까지 최대 '+cpWon(d.later)+'을 나눠 낼 수 있어요.':'을 한 번에 내요. 300만 원 이하라 분납할 수 없어요.'));
 }
 function cpUpdate(){
   const el=cpGet('cpTotal'),err=cpGet('cpErr'),res=cpGet('cpResult'),bad=!el.validity.valid||el.value==='';
