@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주택용 전기요금 계산기 · 저압·고압 누진요금 | 든든 생활계산기</title>
+<meta name="description" content="한 달 전기 사용량(kWh)으로 주택용 저압·고압 예상 요금을 계산해요. 여름·겨울 누진 구간과 기본요금, 기후환경요금, 세금·기금까지 확인하세요.">
+<link rel="canonical" href="https://dndncalc.com/electricity/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="주택용 전기요금 계산기 · 저압·고압 누진요금 | 든든 생활계산기">
+<meta property="og:description" content="한 달 전기 사용량(kWh)으로 주택용 저압·고압 예상 요금을 계산해요. 여름·겨울 누진 구간과 기본요금, 기후환경요금, 세금·기금까지 확인하세요.">
+<meta property="og:url" content="https://dndncalc.com/electricity/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="든든 생활계산기">
+<meta property="og:image" content="https://dndncalc.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="든든 생활계산기 - 큰 글씨로 쉽게 계산하세요">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<!-- 애드센스 승인 후 여기에 광고 코드 넣기 -->
+<style>.el-example{font:inherit;color:var(--ink);border:1px solid var(--field);border-radius:8px;background:#fff;padding:.46rem .64rem;cursor:pointer}.el-example:hover{border-color:var(--main)}.el-plot{margin:14px 0 0;background:#fff;border-radius:9px;padding:12px;container-type:inline-size}.el-plot svg{display:block;width:100%;height:auto;max-width:560px}.el-plot p{font-weight:600;margin:8px 0 0;font-size:.94rem}#elContext{font-size:.9rem;color:#34463e}.el-table{display:table!important;max-width:100%}.el-table tbody{display:table-row-group!important}.el-table th,.el-table td{padding:9px 8px;white-space:normal;font-size:.93rem}.el-table tbody th{text-align:left;background:white}.el-details summary{cursor:pointer;font-weight:700}.el-details summary:focus-visible,.el-example:focus-visible{outline:2px solid var(--main);outline-offset:3px}@container (max-width:260px){.el-plot figcaption{font-size:.95rem}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"전기 400kWh 쓰면 전기요금은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 4분기 단가를 넣고 겨울 또는 그 밖의 달을 고르면 저압 83,530원, 고압 70,610원이에요. 같은 사용량을 여름 기준으로 비교하면 저압 72,860원, 고압 62,830원이에요. 할인과 TV 수신료 등을 뺀 한 달 예상액이에요."}},{"@type":"Question","name":"전기요금 누진세는 400kWh를 넘으면 전부 비싸지나요?","acceptedAnswer":{"@type":"Answer","text":"전력량요금은 경계를 넘은 사용량에만 다음 단가를 붙여요. 다만 기본요금은 그달 총사용량이 속한 단계의 금액으로 바뀌어요. 여름에는 3단계가 451kWh부터, 그 밖의 달에는 401kWh부터예요."}},{"@type":"Question","name":"아파트는 전기요금 계산할 때 고압을 고르면 되나요?","acceptedAnswer":{"@type":"Answer","text":"관리비 명세서에 적힌 세대 요금의 저압·고압 구분을 확인하세요. 건물 전체가 고압으로 전기를 공급받아도 세대 요금에 저압 단가가 쓰일 수 있어요. 명세서에서 찾기 어려우면 관리사무소에 물어보세요."}},{"@type":"Question","name":"겨울에 전기를 1,000kWh 넘게 쓰면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"12~2월과 7~8월에는 1,000kWh를 넘은 양에만 특별 단가를 붙여요. 저압은 kWh당 736.2원, 고압은 601.3원이에요. 그 밖의 달에는 1,000kWh를 넘은 부분도 보통의 3단계 단가를 적용해요."}},{"@type":"Question","name":"전기요금 0kWh면 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"일반 주거용 한 달을 가정한 한전 모의계산에서 저압은 월간 최저요금 1,000원에 세금과 기금을 더해 1,120원이에요. 고압은 미사용으로 기본요금 730원의 절반인 365원을 적용해 400원이 나와요. 계약이나 사용일수가 다르면 달라질 수 있어요."}},{"@type":"Question","name":"전기요금 계산기와 고지서 금액이 왜 다른가요?","acceptedAnswer":{"@type":"Answer","text":"검침 기간이 계절 경계를 지나면 한전은 기간을 나눠 계산할 수 있어요. TV 수신료, 공동전기료, 복지할인, 에너지바우처, 자동이체 할인도 여기서는 반영하지 않아요. 연료비조정단가는 분기마다 공지하니 지난달 고지서를 다시 계산할 때는 당시 단가를 확인하세요."}},{"@type":"Question","name":"에너지바우처가 있으면 여기서 빼도 되나요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 바우처 적용 전 금액을 보여 줘요. 전기요금 차감으로 신청했다면 실제로 빠진 금액은 고지서에서, 남은 지원금은 한국에너지공단의 잔액 조회에서 확인하세요."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">든든 <span>생활계산기</span></a>
+<nav class="menu"><a href="/">전체 도구</a><a href="/guide/">생활 안내</a><a href="/about/">소개</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="crumb"><a href="/">홈</a> › <a href="/#cat-energy">전기·에너지</a></div>
+<h1>주택용 전기요금 계산기</h1>
+<p class="lead">고지서의 한 달 사용량을 넣으면 예상 전기요금이 바로 나와요. 계약이 저압인지 고압인지, 검침 기간이 어느 계절인지 고르면 누진 구간과 요금 명세도 함께 볼 수 있어요.</p>
+<form class="card tool" id="elForm" aria-label="전기요금 계산하기">
+<div class="row"><div><label for="elKwh">한 달 전기 사용량 (kWh)</label><input id="elKwh" type="number" min="0" max="99999" step="1" inputmode="numeric" value="350" required aria-describedby="elHelp elErr"></div>
+<div><label for="elType">세대에 적용되는 계약</label><select id="elType"><option value="lo">주택용 저압</option><option value="hi">주택용 고압</option></select></div>
+<div><label for="elSeason">전기를 쓴 계절</label><select id="elSeason"><option value="winter">겨울 (12~2월)</option><option value="summer">여름 (7~8월)</option><option value="other">그 밖의 달</option></select></div></div>
+<p id="elHelp" class="note">처음에는 예시로 350kWh를 넣어 두었어요. 계절은 지금 한국의 월로 골라 두었으니, 비교할 계절로 바꿔 보세요.</p>
+<p id="elErr" class="note" role="status" hidden>사용량은 0부터 99,999까지, 소수점 없는 숫자로 넣으세요.</p>
+<div class="btns" aria-label="예시 사용량"><button class="go" type="submit">결과 보기</button> <button type="button" data-example="200" class="el-example">200kWh</button> <button type="button" data-example="400" class="el-example">400kWh</button> <button type="button" data-example="401" class="el-example">401kWh</button></div>
+<noscript><p>계산하려면 브라우저에서 자바스크립트를 켜 주세요. 아래의 요금표와 계산 예시는 그대로 읽을 수 있어요.</p></noscript>
+<div class="result" id="elRes" data-autoscroll="live">
+<p style="margin-top:0"><b>예상 청구액</b> <strong class="big" id="elTotal" aria-live="polite"></strong></p>
+<p id="elContext"></p>
+<figure class="el-plot"><figcaption><b>이번 사용량이 어느 구간에 들어가나요?</b></figcaption><svg id="elDraw" viewBox="0 0 328 68" width="328" height="68" role="img" aria-label="구간별 전기 사용량"></svg><p id="elExplain"></p></figure>
+<table class="el-table"><thead><tr><th scope="col">요금 단계</th><th scope="col">사용량<br>(kWh)</th><th scope="col">단가<br>(원/kWh)</th></tr></thead><tbody id="elParts"></tbody></table>
+<details class="el-details"><summary>기본요금·세금 등 항목별 금액 보기</summary><table class="el-table"><thead><tr><th scope="col">청구 항목</th><th scope="col">금액</th></tr></thead><tbody id="elItems"></tbody></table></details>
+</div></form>
+<p class="note">한 계절에 전기를 한 달 내내 쓴 주거용 세대의 요금이에요. 2026년 4분기 연료비조정단가(kWh당 5원)를 모든 계절 비교에 넣어요. 복지할인·바우처, 아파트 공동전기료와 TV 수신료 등은 계산하지 않아요.</p>
+<section class="answer" aria-label="먼저 보는 답"><p class="answer-k">먼저 보는 답</p><ul>
+<li><b>큰 글씨는 부가가치세와 기금을 더한 예상 청구액</b>이에요. 막대 아래 표를 보면 사용량이 어느 단가로 나뉘었는지 알 수 있어요.</li>
+<li><b>3단계는 7~8월에 451kWh부터, 그 밖의 달에는 401kWh부터</b>예요. 경계를 1kWh 넘겨도 기본요금이 바뀔 수 있어요.</li>
+<li>전기요금이 부담된다면 <a href="/guide/energy-voucher/">에너지바우처 신청 대상과 고지서 차감 방법</a>도 확인해 보세요.</li></ul>
+<div class="btns"><a class="btn-out" href="https://online.kepco.co.kr/PRM033D00" target="_blank" rel="noopener">한전 공식 전기요금 계산기</a><a class="btn-out" href="https://online.kepco.co.kr/COM003D00" target="_blank" rel="noopener">한전 전기요금 조회</a></div><p class="answer-date">자료 확인 2026-12-03 · 공공기관 누리집은 새 창으로 열려요</p></section>
+<nav class="toc" aria-label="이 글의 차례"><p class="toc-k">이 글의 차례</p><ol><li><a href="#s1">고지서에서 사용량·저압·고압 찾기</a></li><li><a href="#s2">계절별 누진 구간과 주택용 요금표</a></li><li><a href="#s3">같은 사용량인데 청구액이 달라지는 경우</a></li><li><a href="#s4">고지서 항목과 끝자리 계산 순서</a></li><li><a href="#s5">400에서 401kWh로 바뀔 때 손으로 검산</a></li><li><a href="#s6">자주 하는 실수와 주의할 점</a></li><li><a href="#s7">함께 쓰면 좋은 계산기와 글</a></li><li><a href="#check">한 번 더 확인하세요</a></li><li><a href="#faq">자주 묻는 질문</a></li><li><a href="#refs">참고한 공식 자료</a></li></ol></nav>
+<h2 id="s1">고지서에서 사용량·저압·고압 찾기</h2>
+<p>숫자를 넣기 전에 청구서 윗부분의 <b>사용 기간</b>과 <b>당월 사용량</b>부터 찾으세요. 전기가 몇 월에 청구됐는지보다 실제로 언제 썼는지가 중요해요. 9월에 받은 고지서라도 사용 기간이 8월 중순부터 9월 중순까지라면, 한여름과 그 밖의 달의 기준을 함께 썼을 수 있어요. 이 계산기는 한 계절에 온전히 속한 한 달을 기준으로 잡기 때문에, 그처럼 검침 기간이 두 계절에 걸친 달은 <a href="https://online.kepco.co.kr/PRM033D00">한전 계산기</a>에 시작일과 종료일을 넣어 보는 편이 좋아요.</p>
+<ol><li><b>당월 사용량을 찾으세요.</b> 단위는 킬로와트시(kWh)예요. 사용량이 350kWh라면 350을 넣어요. 전월 사용량이나 전년 같은 달과 비교한 숫자, 총 청구액은 적지 않아요. 계량기에 표시된 값은 지금까지의 누적값일 수 있으니 그대로 넣지 말고 고지서의 이번 사용량을 기준으로 삼으세요.</li><li><b>세대 요금이 저압인지 고압인지 확인하세요.</b> 한전 고지서의 계약종별이나 관리비 명세서의 세대 전기료 항목을 봐요. 아파트에 살면 모두 고압이라고 생각하기 쉬운데, 아파트 전체가 고압으로 받더라도 계약 방식에 따라 세대에는 저압 요금이 적용될 수 있어요. 구분이 안 보이면 관리사무소에 세대에 적용되는 요금 종류를 물어보세요.</li><li><b>사용 기간에 맞는 계절을 고르세요.</b> 7~8월은 여름, 12~2월은 겨울, 3~6월과 9~11월은 그 밖의 달이에요. 같은 사용량을 두고 계절만 바꿔 보면 누진 구간 때문에 얼마가 달라지는지 바로 확인할 수 있어요.</li><li><b>큰 금액과 항목별 금액을 나눠 읽으세요.</b> 고지서에 있는 ‘전기요금계’와 실제 낼 돈은 달라요. 항목별 금액을 열고 기본요금과 전력량요금부터 맞춰 본 뒤, 세금과 기금도 순서대로 보세요. 아파트에서는 우리 집 사용분과 복도·승강기 등 공동 사용분이 한 명세서에 함께 나올 수 있어요.</li></ol>
+<h2 id="s2">계절별 누진 구간과 주택용 요금표</h2>
+<p>전기를 많이 쓸수록 뒤쪽에 더 높은 단가가 붙는 방식이에요. 흔히 ‘누진세’라고 부르지만, 여기서 달라지는 것은 kWh당 전기요금이에요. 겨울을 포함한 기타계절에는 200과 400kWh가 경계예요. 여름에는 낮은 단가로 쓸 수 있는 양이 늘어 300과 450kWh가 경계가 돼요.</p>
+<table><caption>계절별 사용량 구간</caption><thead><tr><th scope="col">단계</th><th scope="col">여름</th><th scope="col">그 밖의 달(겨울 포함)</th></tr></thead><tbody><tr><th scope="row">1단계</th><td>300kWh까지</td><td>200kWh까지</td></tr><tr><th scope="row">2단계</th><td>301~450kWh</td><td>201~400kWh</td></tr><tr><th scope="row">3단계</th><td>451kWh부터</td><td>401kWh부터</td></tr></tbody></table>
+<table><caption>단계별 월 기본요금과 전력량 단가</caption><thead><tr><th scope="col">단계</th><th scope="col">저압<br>(기본 / kWh당)</th><th scope="col">고압<br>(기본 / kWh당)</th></tr></thead><tbody><tr><th scope="row">1단계</th><td>910원 / 120.0원</td><td>730원 / 105.0원</td></tr><tr><th scope="row">2단계</th><td>1,600원 / 214.6원</td><td>1,260원 / 174.0원</td></tr><tr><th scope="row">3단계</th><td>7,300원 / 307.3원</td><td>6,060원 / 242.3원</td></tr></tbody></table>
+<p><b>기본요금은 한 번, 전력량요금은 나눠서</b> 계산해요. 겨울에 저압으로 350kWh를 썼다면 기본요금은 2단계의 1,600원 한 번만 붙어요. 전력량요금은 첫 200kWh에 120원을, 나머지 150kWh에 214.6원을 곱해 더한 56,190원이에요. 여름이라면 같은 350kWh를 300과 50으로 나눠요. 기본요금 단계는 같아도 전력량요금이 달라지는 이유예요. 위의 막대에서 색이 어디서 바뀌는지 보면 차이를 알아보기 쉬워요.</p>
+<p>한 가지 예외가 더 있어요. <b>7~8월과 12~2월에는 1,000kWh를 넘은 부분</b>에만 한전이 ‘슈퍼유저요금’이라고 부르는 특별 단가가 붙어요. 저압은 736.2원, 고압은 601.3원이에요. 12월에 1,200kWh를 써도 1,200 전체에 그 단가를 곱하지 않아요. 막대 끝의 특별 단가 색으로 칠해진 마지막 200kWh만 해당해요. 11월에는 같은 1,200kWh라도 400을 넘은 800kWh에 보통의 3단계 단가를 붙여요.</p>
+<h2 id="s3">같은 사용량인데 청구액이 달라지는 경우</h2>
+<p>아래 금액은 같은 연료비조정단가로 비교한 예상 청구액이에요. 계절 외의 조건을 그대로 두면 무엇이 달라졌는지 보기 쉬워요. 예를 들어 저압 400kWh는 겨울에는 2단계를 꽉 채운 값인 반면, 여름에는 아직 2단계를 50kWh 남긴 상태예요. 겨울에 401kWh가 되면 그 1kWh에 3단계 단가가 붙고 기본요금도 오르지만, 여름의 401kWh는 여전히 2단계예요.</p>
+<table><caption>저압·고압과 계절을 바꿔 비교한 한 달 청구액</caption><thead><tr><th scope="col">조건</th><th scope="col">사용량</th><th scope="col">예상 청구액</th></tr></thead><tbody><tr><th scope="row">저압·겨울</th><td>400 → 401kWh</td><td>83,530 → 90,310원</td></tr><tr><th scope="row">저압·여름</th><td>450 → 451kWh</td><td>85,740 → 92,530원</td></tr><tr><th scope="row">고압·겨울</th><td>400 → 401kWh</td><td>70,610 → 76,300원</td></tr><tr><th scope="row">저압·겨울 / 11월</th><td>각각 1,200kWh</td><td>476,310 / 379,630원</td></tr></tbody></table>
+<p>지난달보다 많이 나왔다면 먼저 두 고지서의 사용량을 나란히 놓고 어느 쪽만 경계를 넘었는지 보세요. 냉난방을 오래 한 달이라도 요금이 사용량과 똑같은 비율로 움직이지는 않아요. 반대로 사용량이 비슷하면 공동전기료나 할인액, 적용 기간이 달라졌는지 먼저 보세요. 사용량 자체를 모르겠다면 <a href="https://online.kepco.co.kr/COM003D00">한전 전기요금 조회</a>에서 청구 내역을 찾거나, 전기료가 관리비에 들어 있다면 관리사무소에서 세대 사용량을 확인하세요.</p>
+<h2 id="s4">고지서 항목과 끝자리 계산 순서</h2>
+<p>전력량요금만으로는 낼 돈을 알 수 없어요. 위 계산기에서 ‘기본요금·세금 등 항목별 금액 보기’를 열면 아래 순서대로 맞춰볼 수 있어요. 원 미만을 없애는 항목과 10원 미만을 없애는 항목이 다르니, 중간 계산을 한 번에 반올림하지 않는 편이 정확해요.</p>
+<ol><li><b>기본요금:</b> 그달의 총사용량으로 단계 하나를 골라요. 일반 저압에서 0kWh라면 월간 최저요금 1,000원을 기본요금으로 써요. 한전에서 확인한 일반 고압 0kWh 예시는 미사용 감액을 적용해 730원 중 365원만 반영해요.</li><li><b>전력량요금:</b> 구간별 사용량에 단가를 곱한 값을 먼저 더해요. 더한 금액에서 1원 미만을 버려요. 예를 들어 67,227.3원이 나오면 67,227원을 적어요.</li><li><b>기후환경요금과 연료비조정액:</b> 기후환경요금은 사용량에 9원을 곱해요. 연료비조정액은 사용량에 분기별 단가를 곱하고, 2026년 10~12월 단가는 5원이에요. 400kWh라면 기후환경요금 3,600원과 연료비조정액 2,000원이 붙어요. 여기까지의 네 항목을 더한 값이 할인 전 전기요금계예요.</li><li><b>부가가치세와 전력산업기반기금:</b> 이 계산에서는 전기요금계를 기준으로 부가가치세 10%를 계산해 원 미만을 반올림해요. 전력산업기반기금은 전기요금계의 2.7%이고 10원 미만을 버려요. 이미 세금을 더한 금액에 기금 비율을 다시 곱하지 않아요.</li><li><b>최종 끝자리:</b> 전기요금계와 세금·기금을 더한 다음에도 10원 미만을 버려요. 그래서 더한 값이 90,315원이어도 계산기의 큰 금액에는 90,310원이 나와요.</li></ol>
+<h2 id="s5">400에서 401kWh로 바뀔 때 손으로 검산</h2>
+<p>12월 저압 세대가 401kWh를 썼다고 해 볼게요. 처음 200kWh는 24,000원, 다음 200kWh는 42,920원, 마지막 1kWh는 307.3원이에요. 세 금액을 더하고 1원 미만을 버리면 전력량요금은 67,227원이에요. 3단계 기본요금 7,300원, 기후환경요금 3,609원, 연료비조정액 2,005원을 더하면 전기요금계는 80,141원이에요. 부가가치세는 8,014원, 기금은 2,160원. 모두 더한 90,315원에서 5원을 버리면 청구액은 <b>90,310원</b>이에요.</p>
+<p>400kWh로 다시 계산해 보면 기본요금은 1,600원이에요. 전력량요금 66,920원, 기후환경요금 3,600원, 연료비조정액 2,000원을 더해 전기요금계 74,120원이 나와요. 여기에 부가가치세 7,412원과 기금 2,000원을 더하고 끝자리를 버리면 <b>83,530원</b>이에요. 청구액 차이 6,780원 중 큰 부분은 기본요금이 5,700원 오른 데서 생겼어요. ‘401번째 kWh의 가격이 6,780원’이라고 해석하면 왜 올랐는지 놓치게 돼요.</p>
+<h2 id="s6">자주 하는 실수와 주의할 점</h2>
+<ul><li><b>고지서에 적힌 납부월을 그대로 누르지 마세요.</b> 두 달에 걸친 검침은 흔해요. 특히 7월 초, 9월 초, 12월 초나 3월 초처럼 요금 경계 부근이라면 시작일과 종료일을 확인하세요. 이사 직후처럼 한 달을 채우지 못한 달도 실제 계산이 달라질 수 있어요.</li><li><b>세대 사용량과 공동 사용량을 구분하세요.</b> 관리비의 전기료 합계에는 공동전기료처럼 계산기에 없는 항목이 섞일 수 있어요. 관리비에서 우리 집 사용량과 세대 전기요금을 먼저 찾아 비교하면 어느 부분이 다른지 좁힐 수 있어요. 단일계약 아파트의 실제 배분액은 세대별 모의계산과 다를 수 있어요.</li><li><b>할인을 받았다면 같은 항목끼리 비교하세요.</b> 이 계산기는 다자녀·복지할인, 자동이체 할인, 에너지바우처를 빼지 않아요. 신청을 했더라도 고지서에 실제로 반영됐는지는 별도로 확인하세요. TV 수신료, 미납액도 이 예상 청구액에 넣지 않아요.</li><li><b>특수 계약에는 다른 표를 쓰세요.</b> 가게의 일반용, 한 집에서 여러 가구를 따로 계산하는 요금, 시간대별 선택요금, 별도 검침하는 전기차 충전요금은 계산 대상이 아니에요. 고지서에서 계약종별을 확인하고 해당 한전 도구에서 계산하세요.</li><li><b>분기 단가와 계절 구간은 따로 보세요.</b> 계절을 여름으로 돌려도 이 도구에서는 기준일 현재의 연료비조정단가를 유지해요. 그래서 과거 고지서와 곧바로 대조하기보다는, 그때 공개된 단가를 확인하고 공식 계산기의 날짜 항목까지 맞추는 편이 좋아요.</li></ul>
+<h2 id="s7">함께 쓰면 좋은 계산기와 글</h2>
+<p>청구액을 보고 다음 달 생활비를 생각하고 있다면, 먼저 실제 고지서의 할인 줄부터 확인해 보세요. 지원 대상일 수 있다면 <a href="/guide/energy-voucher/">에너지바우처 신청 방법과 지원금액</a>에 고지서 차감과 잔액 확인 순서를 정리해 두었어요. 검침 기간이 달 경계를 얼마나 넘는지 확인할 때는 <a href="/date/">날짜 계산기</a>로 시작일과 종료일 사이를 살펴볼 수 있어요. 실제 날짜별 전기요금은 이 사이트에서 나눠 계산하지 않으니, 그 경우에는 한전 계산기에 검침 시작일과 종료일을 그대로 넣으세요.</p>
+<h2 id="check">한 번 더 확인하세요</h2>
+<div class="checklist" data-check><p class="check-help">눌러서 하나씩 체크해 보세요. 체크한 내용은 어디에도 저장되지 않고, 화면을 닫으면 지워져요.</p>
+<label class="ck"><input type="checkbox"><span>이번 달 사용량을 킬로와트시(kWh)로 넣었나요?</span></label>
+<label class="ck"><input type="checkbox"><span>우리 집 세대 전기요금이 저압인지 고압인지 확인했나요?</span></label>
+<label class="ck"><input type="checkbox"><span>납부월 대신 실제 사용 기간을 기준으로 계절을 골랐나요?</span></label>
+<label class="ck"><input type="checkbox"><span>복지할인·바우처·공동전기료는 고지서에서 따로 확인했나요?</span></label>
+<p class="check-count" aria-live="polite"></p></div>
+<h2 id="faq">자주 묻는 질문</h2><dl class="faq"><dt>전기 400kWh 쓰면 전기요금은 얼마인가요?</dt><dd>2026년 4분기 단가를 넣고 겨울 또는 그 밖의 달을 고르면 저압 83,530원, 고압 70,610원이에요. 같은 사용량을 여름 기준으로 비교하면 저압 72,860원, 고압 62,830원이에요. 할인과 TV 수신료 등을 뺀 한 달 예상액이에요.</dd>
+<dt>전기요금 누진세는 400kWh를 넘으면 전부 비싸지나요?</dt><dd>전력량요금은 경계를 넘은 사용량에만 다음 단가를 붙여요. 다만 기본요금은 그달 총사용량이 속한 단계의 금액으로 바뀌어요. 여름에는 3단계가 451kWh부터, 그 밖의 달에는 401kWh부터예요.</dd>
+<dt>아파트는 전기요금 계산할 때 고압을 고르면 되나요?</dt><dd>관리비 명세서에 적힌 세대 요금의 저압·고압 구분을 확인하세요. 건물 전체가 고압으로 전기를 공급받아도 세대 요금에 저압 단가가 쓰일 수 있어요. 명세서에서 찾기 어려우면 관리사무소에 물어보세요.</dd>
+<dt>겨울에 전기를 1,000kWh 넘게 쓰면 어떻게 되나요?</dt><dd>12~2월과 7~8월에는 1,000kWh를 넘은 양에만 특별 단가를 붙여요. 저압은 kWh당 736.2원, 고압은 601.3원이에요. 그 밖의 달에는 1,000kWh를 넘은 부분도 보통의 3단계 단가를 적용해요.</dd>
+<dt>전기요금 0kWh면 얼마인가요?</dt><dd>일반 주거용 한 달을 가정한 한전 모의계산에서 저압은 월간 최저요금 1,000원에 세금과 기금을 더해 1,120원이에요. 고압은 미사용으로 기본요금 730원의 절반인 365원을 적용해 400원이 나와요. 계약이나 사용일수가 다르면 달라질 수 있어요.</dd>
+<dt>전기요금 계산기와 고지서 금액이 왜 다른가요?</dt><dd>검침 기간이 계절 경계를 지나면 한전은 기간을 나눠 계산할 수 있어요. TV 수신료, 공동전기료, 복지할인, 에너지바우처, 자동이체 할인도 여기서는 반영하지 않아요. 연료비조정단가는 분기마다 공지하니 지난달 고지서를 다시 계산할 때는 당시 단가를 확인하세요.</dd>
+<dt>에너지바우처가 있으면 여기서 빼도 되나요?</dt><dd>이 계산기는 바우처 적용 전 금액을 보여 줘요. 전기요금 차감으로 신청했다면 실제로 빠진 금액은 고지서에서, 남은 지원금은 한국에너지공단의 잔액 조회에서 확인하세요.</dd></dl>
+<h2 id="refs">참고한 공식 자료</h2><ol class="refs"><li><a href="https://online.kepco.co.kr/PRM005D00" target="_blank" rel="noopener">한국전력공사 「주택용 저압·고압 전기요금표」</a> <small>(2026-12-03 확인)</small></li>
+<li><a href="https://online.kepco.co.kr/PRM033D00" target="_blank" rel="noopener">한전ON 「전기요금계산기」와 청구 금액 계산법</a> <small>(2026-12-03 확인)</small></li>
+<li><a href="https://online.kepco.co.kr/COM003D00" target="_blank" rel="noopener">한전ON 「전기요금 조회」</a> <small>(2026-12-03 확인)</small></li>
+<li><a href="https://www.easylaw.go.kr/CSP/FlDownload.do?flSeq=1787568860046" target="_blank" rel="noopener">한국전력공사 「기본공급약관」 제67·80조, 별표 1·7·8(법제처 제공)</a> <small>(2026-12-03 확인)</small></li>
+<li><a href="https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&amp;boardNo=2759" target="_blank" rel="noopener">한국전력공사 「2026년 4분기 연료비조정단가 산정내역」</a> <small>(2026-12-03 확인)</small></li>
+<li><a href="https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=118786" target="_blank" rel="noopener">국가법령정보센터 「전기사업법 시행령」 제36조</a> <small>(2026-12-03 확인)</small></li>
+<li><a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=2&amp;cciNo=1&amp;cnpClsNo=1&amp;csmSeq=1008" target="_blank" rel="noopener">법제처 「찾기쉬운 생활법령정보: 전기 사용하기」</a> <small>(2026-12-03 확인)</small></li></ol>
+<div class="edit-info"><p class="edit-k">작성·수정 안내</p><ul><li>처음 쓴 날 2026-12-03 · 마지막 수정 2026-12-03 (한전 주택용 요금과 누진 구간을 반영해 계산기 작성)</li><li>자료 확인 2026-12-03</li><li>공식 자료를 참고해 쉬운 말로 직접 다시 정리했어요. 글을 쓰고 다듬을 때 AI 작성 보조 도구를 사용했고, 숫자와 기준은 공식 자료와 하나씩 대조했어요.</li><li>내 상황에 따라 실제 청구액은 다를 수 있어요. 낼 금액은 한전 고지서나 관리비 명세서를 확인하세요.</li><li>정부 기관과 관계없는 독립 사이트예요. <a href="/editorial/">편집 원칙 보기</a></li></ul></div>
+<div class="report"><b>내용이 바뀌었거나 오류가 있나요?</b><p>고지서와 맞지 않는 항목이 있다면 개인정보 없이 사용 계절, 저압·고압과 사용량을 함께 알려 주세요.</p><a class="btn-out" href="/contact/">오류·변경 알리기</a></div>
+<script>
+const rates={lo:{basic:[910,1600,7300],usage:[1200,2146,3073,7362]},hi:{basic:[730,1260,6060],usage:[1050,1740,2423,6013]}};
+const climatePer=9, fuelPer=5, fundPermille=27;
+const num=n=>n.toLocaleString('ko-KR'), won=n=>num(n)+'원';
+function estimate(n,t,s){
+  const summer=s==='summer', coldOrHot=s!=='other', [a,b]=summer?[300,450]:[200,400], r=rates[t];
+  const parts=[Math.min(n,a),Math.min(Math.max(n-a,0),b-a),Math.max(0,(coldOrHot?Math.min(n,1000):n)-b),coldOrHot?Math.max(n-1000,0):0];
+  const basic=n===0?(t==='lo'?1000:365):r.basic[n<=a?0:n<=b?1:2];
+  const cost10=parts.map((q,i)=>q*r.usage[i]), usage=Math.floor(cost10.reduce((x,y)=>x+y,0)/10);
+  const climate=n*climatePer, fuel=n*fuelPer, subtotal=basic+usage+climate+fuel;
+  const vat=Math.floor((subtotal+5)/10), fund=Math.floor(subtotal*fundPermille/10000)*10;
+  const pre=subtotal+vat+fund, total=Math.floor(pre/10)*10;
+  return {a,b,parts,basic,cost10,rate:r.usage,usage,climate,fuel,subtotal,vat,fund,total,cut:pre-total,coldOrHot};
+}
+const $=id=>document.getElementById(id), form=$('elForm'), quantity=$('elKwh'), contract=$('elType'), season=$('elSeason');
+const colors=['#17775c','#245eae','#986001','#813f88'];
+const names=['1단계','2단계','3단계','특별 단가'];
+function draw(d,n){
+  const svg=$('elDraw'), end=Math.max(n,d.coldOrHot?1000:d.b+100), width=304, start=12, x=v=>start+v/end*width;
+  const bounds=[d.a,d.b,...(d.coldOrHot?[1000]:[])];
+  let shift=0;
+  const blocks=d.parts.map((q,i)=>{const left=x(shift);shift+=q;return '<rect x="'+left+'" y="23" width="'+(x(shift)-left)+'" height="20" fill="'+colors[i]+'"/>';}).join('');
+  const near=bounds.filter((v,i)=>i===0||x(v)-x(bounds[i-1])>=44).filter(v=>x(v)-start>=31);
+  const labels=near.map(v=>'<text x="'+Math.min(x(v),310)+'" y="63" text-anchor="middle">'+num(v)+'</text>').join('');
+  svg.innerHTML='<rect x="12" y="23" width="304" height="20" rx="3" fill="#edf0ed"/>'+blocks+bounds.map(v=>'<line x1="'+x(v)+'" x2="'+x(v)+'" y1="21" y2="47" stroke="#34463e" stroke-width="1"/>').join('')+'<line x1="'+x(n)+'" x2="'+x(n)+'" y1="18" y2="44" stroke="#202b24" stroke-width="1.8"/><g font-size="13" fill="#2f4137"><text x="12" y="14">이번 사용량 '+num(n)+'kWh</text><text x="12" y="63" text-anchor="middle">0</text>'+labels+'</g>';
+  svg.setAttribute('aria-label','총 '+num(n)+'킬로와트시. '+d.parts.slice(0,d.coldOrHot?4:3).map((q,i)=>names[i]+' '+num(q)+'킬로와트시').join(', ')+'.');
+}
+function render(){
+  const n=quantity.valueAsNumber, t=contract.value, s=season.value, valid=quantity.validity.valid&&Number.isInteger(n);
+  $('elErr').hidden=valid; $('elRes').classList.toggle('show',valid);
+  if(!valid)return;
+  const d=estimate(n,t,s);
+  $('elTotal').textContent=won(d.total);
+  $('elContext').textContent=contract.selectedOptions[0].text+' · '+season.selectedOptions[0].text+' · '+num(n)+'kWh';
+  draw(d,n);
+  const next=[d.a,d.b,...(d.coldOrHot?[1000]:[])].find(v=>n<=v);
+  $('elExplain').textContent=n===0?(t==='lo'?'0kWh라도 저압 월간 최저요금 1,000원에 세금과 기금이 붙어요.':'0kWh인 고압 모의계산에는 기본요금의 절반인 365원이 적용돼요.'):(d.parts[3]>0?'1,000kWh를 넘은 '+num(d.parts[3])+'kWh에만 '+(d.rate[3]/10).toFixed(1)+'원씩 붙어요.':d.parts[2]>0?num(d.b)+'kWh를 넘은 '+num(d.parts[2])+'kWh에만 '+(d.rate[2]/10).toFixed(1)+'원씩 붙어요.':next!==undefined?num(next+1)+'kWh부터 다음 단가가 붙어요. 지금보다 '+num(next+1-n)+'kWh 더 쓸 때예요.':num(d.b)+'kWh를 넘은 '+num(d.parts[2])+'kWh에만 '+(d.rate[2]/10).toFixed(1)+'원씩 붙어요.');
+  $('elParts').innerHTML=d.parts.slice(0,d.coldOrHot?4:3).map((q,i)=>'<tr><th scope="row"><span aria-hidden="true" style="display:inline-block;width:.64em;height:.64em;border-radius:2px;background:'+colors[i]+';margin-right:.25em"></span>'+names[i]+'</th><td>'+num(q)+'</td><td>'+(d.rate[i]/10).toFixed(1)+'</td></tr>').join('');
+  $('elItems').innerHTML=[['기본요금'+(n===0&&t==='hi'?' (미사용 감액 후)':''),d.basic],['전력량요금',d.usage],['기후환경요금',d.climate],['연료비조정액',d.fuel],['전기요금계',d.subtotal],['부가가치세',d.vat],['전력산업기반기금',d.fund],['청구액 끝수 버림',d.cut?-d.cut:0],['예상 청구액',d.total]].map(([k,v])=>'<tr><th scope="row">'+k+'</th><td>'+won(v)+'</td></tr>').join('');
+}
+form.addEventListener('input',render);
+form.addEventListener('submit',e=>{e.preventDefault();render();const res=$('elRes');if(res.getBoundingClientRect().top>innerHeight*0.55)res.scrollIntoView({block:'start'});});
+form.querySelectorAll('[data-example]').forEach(btn=>btn.addEventListener('click',()=>{quantity.value=btn.dataset.example;render();}));
+const m=Number(new Intl.DateTimeFormat('en',{timeZone:'Asia/Seoul',month:'numeric'}).format(new Date()));
+season.value=[7,8].includes(m)?'summer':[12,1,2].includes(m)?'winter':'other';
+render();
+</script>
+</div></main>
+<footer><div class="wrap">
+<div><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a><a href="/editorial/">편집 원칙</a></div>
+<p>든든 생활계산기의 계산 결과는 참고용이에요. 연금·세금 등 중요한 결정은 해당 기관에 꼭 다시 확인해 주세요.</p>
+<p>© 2026 든든 생활계산기</p>
+</div></footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
