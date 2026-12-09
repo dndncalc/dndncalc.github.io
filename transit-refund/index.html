@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모두의카드(K-패스) 환급액 계산기 · 기본형·일반형·플러스형 비교 | 든든 생활계산기</title>
+<meta name="description" content="한 달 대중교통비와 이용 횟수를 넣으면 모두의카드(K-패스) 기본형 환급률과 일반형·플러스형 기준금액 초과분을 계산해 가장 큰 환급액을 보여 줘요. 지역별 기준금액과 시차 출퇴근 혜택도 정리했어요.">
+<link rel="canonical" href="https://dndncalc.com/transit-refund/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="모두의카드(K-패스) 환급액 계산기 · 기본형·일반형·플러스형 비교 | 든든 생활계산기">
+<meta property="og:description" content="한 달 대중교통비와 이용 횟수를 넣으면 모두의카드(K-패스) 기본형 환급률과 일반형·플러스형 기준금액 초과분을 계산해 가장 큰 환급액을 보여 줘요. 지역별 기준금액과 시차 출퇴근 혜택도 정리했어요.">
+<meta property="og:url" content="https://dndncalc.com/transit-refund/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="든든 생활계산기">
+<meta property="og:image" content="https://dndncalc.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="든든 생활계산기 - 큰 글씨로 쉽게 계산하세요">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<!-- 애드센스 승인 후 여기에 광고 코드 넣기 -->
+<style>
+#trForm .row{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}#trForm [hidden]{display:none!important}#trForm input:user-invalid{border-color:#a22941;outline:1px solid #a22941}.tr-first{display:flex;align-items:flex-end}.tr-first label{display:flex;gap:.45rem;align-items:center;cursor:pointer;margin:0 0 .6rem}.tr-first input{width:1.25rem;height:1.25rem}.tr-ex{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--field);border-radius:8px;padding:.35rem .55rem;cursor:pointer}.tr-ex:focus-visible{outline:2px solid var(--main);outline-offset:3px}.tr-plot{max-width:560px;margin:12px 0 0;padding:10px 12px;background:#fff;border-radius:10px;container-type:inline-size}.tr-plot svg{display:block;width:100%;max-width:520px;height:auto}.tr-plot p{margin:.4rem 0 0;font-size:.95rem}.tr-table{display:table!important;width:100%}.tr-table tbody{display:table-row-group!important}.tr-table th,.tr-table td{padding:7px 8px;font-size:.92rem;white-space:normal}.tr-table tbody th{text-align:left;background:#fff}#trRes{scroll-margin-top:80px}#trSummary{display:flex;flex-wrap:wrap;gap:.15rem .6rem;align-items:baseline;margin:0}#trErr{color:#8a2439}@container(max-width:260px){.tr-plot figcaption{font-size:.94rem}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"모두의카드와 K-패스는 다른 카드인가요?","acceptedAnswer":{"@type":"Answer","text":"모두의카드는 기존 K-패스에 새로 들어온 환급 방식의 이름이에요. 쓰던 K-패스 카드를 그대로 써도 되고, 모두의카드 누리집이나 앱에 회원가입하고 카드를 등록해야 환급이 쌓여요. 가입하기 전에 탄 내역은 소급되지 않아요."}},{"@type":"Question","name":"일반형과 플러스형은 제가 골라야 하나요?","acceptedAnswer":{"@type":"Answer","text":"고르지 않아도 돼요. 매달 이용 내역으로 기본형, 일반형, 플러스형 환급액을 모두 계산하고 그중 가장 큰 하나를 자동으로 적용해요. 세 가지를 함께 받지는 못해요."}},{"@type":"Question","name":"한 달에 15번을 못 타면 환급이 없나요?","acceptedAnswer":{"@type":"Answer","text":"네, 한 달(1일~말일)에 15번 이상 이용해야 환급금이 나와요. 가입한 첫 달만 15번이 안 돼도 지급해요. 월말에 탄 내역이 정산에서 빠져 15번이 안 된 경우에는 다음 달 다시 계산해 15번이 확인되면 이월해서 줘요."}},{"@type":"Question","name":"수도권 직장인이 한 달 교통비 10만 원이면 얼마를 돌려받나요?","acceptedAnswer":{"@type":"Answer","text":"모두 한 번에 3천 원이 안 되는 이동이고 시차 출퇴근 시간에 타지 않았다면, 기본형은 10만 원의 20%인 2만 원이에요. 일반형은 10만 원에서 기준금액 6만 2천 원을 뺀 3만 8천 원이라 3만 8천 원을 받아요."}},{"@type":"Question","name":"광역버스나 GTX를 타면 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"환승을 포함한 한 번의 이동 요금이 3천 원 이상이면 그 이동은 일반형 계산에서 빠지고 플러스형 계산에만 들어가요. 플러스형은 이런 이동까지 합친 전체 이용 금액에서 플러스형 기준금액(수도권 일반 국민 10만 원)을 뺀 만큼 돌려줘요."}},{"@type":"Question","name":"시차 출퇴근 추가 환급은 언제까지인가요?","acceptedAnswer":{"@type":"Answer","text":"오전 5시 30분~6시 30분, 9시~10시, 오후 4시~5시, 7시~8시에 처음 승차하면 기본형 환급률이 30%p 올라가요. 국토교통부는 이 혜택을 2026년 12월까지 연장했고 2027년 정부 예산안에 관련 예산을 반영했다고 밝혔어요. 2027년 세부 기준은 공식 발표를 확인해야 해요."}},{"@type":"Question","name":"청소년도 모두의카드에 가입할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 1일부터 만 13세 이상이면 가입할 수 있어요. 만 13세는 보호자 동의가 필요하고, 청소년은 발급할 수 있는 카드가 따로 정해져 있어요. 지금 누리집 환급기준에서는 일반 국민과 같은 20%와 기준금액을 써요."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">든든 <span>생활계산기</span></a>
+<nav class="menu"><a href="/">전체 도구</a><a href="/guide/">생활 안내</a><a href="/about/">소개</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="crumb"><a href="/">홈</a> › <a href="/#cat-transit">교통·대중교통</a></div>
+<h1>모두의카드(K-패스) 환급액 계산기</h1>
+<p class="lead">모두의카드(옛 K-패스)는 한 달 동안 쓴 대중교통비 일부를 다음 달에 돌려줘요. 쓴 금액과 이용 횟수를 넣으면 기본형·일반형·플러스형 세 방식을 한꺼번에 계산하고, 그중 실제로 받을 가장 큰 금액을 그림과 표로 보여 줘요.</p>
+<form class="card tool" id="trForm" aria-label="모두의카드 환급액 계산" autocomplete="off" novalidate>
+<div class="row"><div><label for="trRegion">사는 지역 구분</label><select id="trRegion"><option value="0">수도권</option><option value="1">일반 지방권</option><option value="2">우대지원지역</option><option value="3">특별지원지역</option></select></div><div><label for="trGroup">이용자 유형</label><select id="trGroup"><option value="0">일반·청소년 (20%)</option><option value="1">청년·어르신·2자녀 (30%)</option><option value="2">3자녀 이상 (50%)</option><option value="3">저소득 (53.3%)</option></select></div></div>
+<div class="row"><div><label for="trCnt">한 달 이용 횟수 (번)</label><input id="trCnt" type="number" inputmode="numeric" min="0" max="300" step="1" value="44" required aria-describedby="trHelp trErr"></div><div class="tr-first"><label for="trFirst"><input id="trFirst" type="checkbox"><span>이번 달이 가입 첫 달이에요</span></label></div></div>
+<div class="row"><div><label for="trA">1회 3천 원 미만 이동 금액 합계 (원)</label><input id="trA" data-won type="number" inputmode="numeric" min="0" max="3000000" step="1" value="66000" required aria-describedby="trHelp trErr"></div><div><label for="trB">1회 3천 원 이상 이동 금액 합계 (원)</label><input id="trB" data-won type="number" inputmode="numeric" min="0" max="3000000" step="1" value="0" required aria-describedby="trHelp trErr"></div></div>
+<div class="row"><div><label for="trC">그중 시차 출퇴근 시간에 탄 금액 (원)</label><input id="trC" data-won type="number" inputmode="numeric" min="0" max="3000000" step="1" value="0" required aria-describedby="trHelp trErr"></div></div>
+<p id="trHelp" class="note">‘1회’는 환승까지 합친 한 번의 이동이에요. 지하철에서 버스로 갈아탄 것도 1번으로 세요. 한 번 이동 요금이 3천 원 이상(광역버스·GTX 등)이면 오른쪽 칸에 넣어요. 시차 출퇴근 시간은 오전 5시 30분~6시 30분, 9시~10시, 오후 4시~5시, 7시~8시에 처음 탄 이동이에요. 모르면 0을 넣어요.</p>
+<p id="trErr" class="note" role="status" hidden></p>
+<div class="btns" aria-label="계산과 예시"><button type="submit" class="go">결과 보기</button><button type="button" class="tr-ex" data-tr-ex="0,0,44,100000,0,0">수도권 10만 원</button><button type="button" class="tr-ex" data-tr-ex="0,0,44,0,132000,0">광역버스 13만 2천</button><button type="button" class="tr-ex" data-tr-ex="0,0,44,66000,0,33000">시차 출근 절반</button><button type="button" class="tr-ex" data-tr-ex="1,1,50,75000,0,0">지방 청년 7만 5천</button></div>
+<noscript><p>계산하려면 브라우저에서 자바스크립트를 켜 주세요. 아래에 환급률·기준금액 표와 손으로 계산하는 법이 있어요.</p></noscript>
+<div class="result" id="trRes" data-autoscroll="live">
+<p id="trSummary" aria-live="polite"><b>다음 달 받을 환급액</b><strong class="big" id="trBig"></strong><span id="trBigS"></span></p>
+<figure class="tr-plot"><figcaption><b>쓴 교통비와 세 방식의 환급액 (같은 눈금)</b></figcaption><svg id="trDraw" viewBox="0 0 260 160" width="260" height="160" role="img" aria-label="모두의카드 환급액 비교"></svg><p id="trExplain"></p></figure>
+<table class="tr-table" aria-label="현재 입력의 계산 결과"><thead><tr><th scope="col">항목</th><th scope="col">계산 결과</th></tr></thead><tbody><tr><th scope="row">적용 기준</th><td id="trStd"></td></tr><tr><th scope="row">이용 횟수</th><td id="trCntT"></td></tr><tr><th scope="row">전체 이용 금액</th><td id="trTotT"></td></tr><tr><th scope="row">기본형</th><td id="trBasicT"></td></tr><tr><th scope="row">일반형</th><td id="trGenT"></td></tr><tr><th scope="row">플러스형</th><td id="trPlusT"></td></tr><tr><th scope="row">받는 금액</th><td id="trBestT"></td></tr><tr><th scope="row">돌려받은 뒤 교통비</th><td id="trNetT"></td></tr></tbody></table>
+</div></form>
+<p class="note">2026년 10월 이후 이용분 기준이에요(정액형 기준금액은 평시 기준, 시차 출퇴근 추가 환급률은 12월 31일 이용분까지). 원 미만은 버렸어요. 경기·인천 등 지자체가 따로 주는 추가 혜택은 넣지 않았어요. 넣은 금액은 이 도구에서 저장하거나 밖으로 보내지 않아요.</p>
+<section class="answer" aria-label="먼저 보는 답"><p class="answer-k">먼저 보는 답</p><ul><li>큰 숫자는 세 방식(기본형·일반형·플러스형) 가운데 <b>가장 큰 환급액</b>이에요. 내가 고르지 않아도 매달 가장 큰 하나가 자동으로 적용되고, 다음 달 카드사를 통해 돌려받아요.</li><li><b>기본형</b>은 쓴 돈의 20~53.3%를 돌려줘요. <b>일반형·플러스형</b>은 지역·유형별 기준금액을 넘은 금액을 전부 돌려줘요. 수도권 일반 국민은 일반형 6만 2천 원, 플러스형 10만 원이 기준이에요.</li><li>한 달에 <b>15번 이상</b> 타야 받아요(가입 첫 달은 예외). 2026년 12월 31일까지는 시차 출퇴근 시간에 처음 타면 기본형 환급률이 30%p 올라가요.</li></ul><div class="btns"><a class="btn-out" href="https://korea-pass.kr/" target="_blank" rel="noopener">모두의카드 누리집 ↗</a> <a class="btn-out" href="https://www.molit.go.kr/mtc/USR/WPGE0201/m_37187/DTL.jsp" target="_blank" rel="noopener">대광위 모두의카드 안내 ↗</a></div><p class="answer-date">자료 확인 2026-12-09 · 정부 기관 누리집은 새 창으로 열려요</p></section>
+<nav class="toc" aria-label="이 글의 차례"><p class="toc-k">이 글의 차례</p><ol><li><a href="#s1">모두의카드 환급 세 가지 방식</a></li><li><a href="#s2">이용자 유형별 환급률과 지역별 기준금액</a></li><li><a href="#s3">우리 동네는 어느 지역 구분일까요</a></li><li><a href="#s4">얼마를 써야 정액형이 더 유리할까요</a></li><li><a href="#s5">상황별 환급액 예시</a></li><li><a href="#s6">15번 조건과 이용 횟수 세는 법</a></li><li><a href="#s7">시차 출퇴근 혜택과 2027년 바뀌는 점</a></li><li><a href="#s8">가입하고 환급받는 순서</a></li><li><a href="#s9">자주 하는 실수와 주의할 점</a></li><li><a href="#s10">함께 쓰면 좋은 계산기와 글</a></li><li><a href="#check">한 번 더 확인하세요</a></li><li><a href="#faq">자주 묻는 질문</a></li><li><a href="#refs">참고한 공식 자료</a></li></ol></nav>
+
+<h2 id="s1">모두의카드 환급 세 가지 방식</h2>
+<p>모두의카드는 2026년 1월 1일 이용분부터 시작한 대중교통비 환급 제도예요. 정책브리핑 문답에서 대도시권광역교통위원회(대광위)는 모두의카드를 ‘기존 K-패스 카드에 새로 도입된 환급 방식의 이름’이라고 설명했어요. 예전 K-패스처럼 쓴 돈의 일정 비율을 돌려주는 기본형에, 기준금액을 넘게 쓰면 넘은 돈을 전부 돌려주는 정액형 두 가지가 더해졌어요.</p>
+<ol><li><b>기본형(정률형):</b> 한 달 전체 이용 금액 × 내 환급률. 일반 국민 20%, 청년·어르신·2자녀 부모 30%, 3자녀 이상 부모 50%, 저소득층 53.3%예요.</li><li><b>일반형(정액형):</b> 환승을 포함한 한 번의 이동 요금이 3천 원 미만인 이동만 모아 더한 뒤, 일반형 기준금액을 넘은 금액을 돌려줘요. 시내버스·마을버스·지하철 위주로 타는 분에게 맞아요.</li><li><b>플러스형(정액형):</b> 3천 원 이상인 이동까지 모두 더한 전체 이용 금액에서 플러스형 기준금액을 넘은 금액을 돌려줘요. 광역버스·GTX·신분당선을 자주 타는 분에게 맞아요.</li></ol>
+<p>모두의카드 누리집 적립안내에 적힌 계산식은 이래요. 일반형 환급금은 (전체 이용금액 − 3,000원 이상 이용금액) − 일반형 기준금액, 플러스형 환급금은 전체 이용금액 − 플러스형 기준금액이에요. 매달 세 금액을 모두 계산하고 가장 큰 하나만 지급해요. 기본형과 정액형을 함께 받지는 못하고, 환급액에 최대 한도는 없어요.</p>
+<h2 id="s2">이용자 유형별 환급률과 지역별 기준금액</h2>
+<p>환급률은 이용자 유형에 따라, 기준금액은 사는 지역과 유형에 따라 달라요. 청년은 청년기본법에 따른 만 19~34세, 어르신은 노인복지법에 따른 만 65세 이상, 일반은 만 35세 이상 65세 미만이에요. 다자녀는 미성년 자녀를 포함한 자녀를 둔 부모만 신청할 수 있고, 저소득은 기초생활수급자나 차상위계층이에요.</p>
+<table class="tr-table"><caption>기본형 환급률 (2026년 12월 이용분 기준)</caption><thead><tr><th scope="col">이용자 유형</th><th scope="col">그 외 시간</th><th scope="col">시차 출퇴근 시간</th></tr></thead><tbody><tr><th scope="row">일반·청소년</th><td>20%</td><td>50%</td></tr><tr><th scope="row">청년·어르신·2자녀</th><td>30%</td><td>60%</td></tr><tr><th scope="row">3자녀 이상</th><td>50%</td><td>80%</td></tr><tr><th scope="row">저소득</th><td>53.3%</td><td>83.3%</td></tr></tbody></table>
+<table class="tr-table"><caption>정액형 기준금액 (일반형 / 플러스형)</caption><thead><tr><th scope="col">지역</th><th scope="col">일반·청소년</th><th scope="col">청년·어르신·2자녀</th><th scope="col">3자녀 이상·저소득</th></tr></thead><tbody><tr><th scope="row">수도권</th><td>6.2만 / 10만</td><td>5.5만 / 9만</td><td>4.5만 / 8만</td></tr><tr><th scope="row">일반 지방권</th><td>5.5만 / 9.5만</td><td>5만 / 8.5만</td><td>4만 / 7.5만</td></tr><tr><th scope="row">우대지원지역</th><td>5만 / 9만</td><td>4.5만 / 8만</td><td>3.5만 / 7만</td></tr><tr><th scope="row">특별지원지역</th><td>4.5만 / 8.5만</td><td>4만 / 7.5만</td><td>3만 / 6.5만</td></tr></tbody></table>
+<p>표의 단위는 원이에요(6.2만은 6만 2천 원). 2026년 4월부터 9월 이용분까지는 고유가 대응 추가경정예산으로 기준금액을 절반쯤 낮춘 ‘반값 모두의카드’가 적용됐어요. 국토교통부는 이 인하를 계획대로 9월 이용분까지만 적용한다고 밝혔고, 지금 누리집 환급기준에는 위 금액이 올라와 있어요.</p>
+<p>3자녀 이상과 저소득은 기준금액이 같지만 기본형 환급률이 50%와 53.3%로 달라요. 다자녀·저소득 혜택은 가입한 뒤 앱이나 누리집의 [MY > 다자녀 정보], [MY > 저소득 정보]에서 따로 신청하고, 결과가 ‘혜택 적용 중’으로 나와야 적용돼요.</p>
+<h2 id="s3">우리 동네는 어느 지역 구분일까요</h2>
+<p>지역 구분은 사는 곳(회원가입 때 검증하는 주소지)으로 정해요. 다른 지역에서 버스를 타도 환급은 받지만 기준금액은 내 주소지 구분을 따라요. 서울, 인천(강화군·옹진군 제외), 경기(가평군·연천군 제외)는 수도권이에요. 아래는 모두의카드 누리집 자주묻는질문에 올라온 지역 구분표예요.</p>
+<table class="tr-table"><caption>수도권 밖 지역 구분 (모두의카드 누리집 기준)</caption><thead><tr><th scope="col">시·도</th><th scope="col">지역 구분</th></tr></thead><tbody><tr><th scope="row">부산</th><td><b>일반 지방권</b> 15개 자치구, 기장군</td></tr><tr><th scope="row">대구</th><td><b>우대지원</b> 군위군<br><b>일반 지방권</b> 7개 자치구, 달성군</td></tr><tr><th scope="row">인천·경기</th><td><b>우대지원</b> 인천 강화군·옹진군, 경기 가평군·연천군</td></tr><tr><th scope="row">대전·울산·세종</th><td><b>일반 지방권</b> 대전 5개 자치구, 울산 4개 자치구·울주군, 세종시</td></tr><tr><th scope="row">강원</th><td><b>특별지원</b> 양구군, 화천군<br><b>우대지원</b> 고성군, 삼척시, 양양군, 영월군, 정선군, 철원군, 태백시, 평창군, 홍천군, 횡성군<br><b>일반 지방권</b> 강릉시, 동해시, 속초시, 원주시, 인제군, 춘천시</td></tr><tr><th scope="row">충북</th><td><b>특별지원</b> 괴산군, 단양군, 보은군, 영동군<br><b>우대지원</b> 옥천군, 제천시<br><b>일반 지방권</b> 음성군, 증평군, 진천군, 청주시, 충주시</td></tr><tr><th scope="row">충남</th><td><b>특별지원</b> 부여군, 서천군, 청양군<br><b>우대지원</b> 공주시, 금산군, 논산시, 보령시, 예산군, 태안군<br><b>일반 지방권</b> 계룡시, 당진시, 서산시, 아산시, 천안시, 홍성군</td></tr><tr><th scope="row">전북</th><td><b>특별지원</b> 고창군, 무주군, 부안군, 순창군, 임실군, 장수군, 진안군<br><b>우대지원</b> 김제시, 남원시, 정읍시<br><b>일반 지방권</b> 군산시, 완주군, 익산시, 전주시</td></tr><tr><th scope="row">전남광주</th><td><b>특별지원</b> 강진군, 고흥군, 곡성군, 구례군, 보성군, 신안군, 완도군, 장성군, 장흥군, 함평군, 해남군<br><b>우대지원</b> 담양군, 영광군, 영암군, 진도군, 화순군<br><b>일반 지방권</b> 광주 5개 구, 광양시, 나주시, 목포시, 무안군, 순천시, 여수시</td></tr><tr><th scope="row">경북</th><td><b>특별지원</b> 봉화군, 상주시, 영덕군, 영양군, 의성군, 청도군, 청송군<br><b>우대지원</b> 고령군, 문경시, 성주군, 안동시, 영주시, 영천시, 울릉군, 울진군<br><b>일반 지방권</b> 경산시, 경주시, 구미시, 김천시, 예천군, 칠곡군, 포항시</td></tr><tr><th scope="row">경남</th><td><b>특별지원</b> 고성군, 남해군, 의령군, 하동군, 함양군, 합천군<br><b>우대지원</b> 거창군, 밀양시, 산청군, 창녕군, 함안군<br><b>일반 지방권</b> 거제시, 김해시, 사천시, 양산시, 진주시, 창원시, 통영시</td></tr><tr><th scope="row">제주</th><td><b>일반 지방권</b> 제주시, 서귀포시</td></tr></tbody></table>
+<p>대광위는 인구감소 등을 고려해 전국을 네 구분으로 나눴다고 설명해요. 구분표가 바뀔 수 있으니 가입하기 전에 누리집 ‘모두의카드 소개’의 지역 구분에서 내 시·도를 골라 한 번 더 확인하세요.</p>
+<h2 id="s4">얼마를 써야 정액형이 더 유리할까요</h2>
+<p>모든 이동이 3천 원 미만이고 시차 출퇴근 시간에 타지 않았다면, 3천 원 미만 이동 금액이 아래 표의 금액을 넘는 달부터 일반형이 기본형보다 커져요. 예를 들어 수도권 일반 국민은 77,500원에서 두 방식이 15,500원으로 같고, 그보다 많이 쓰면 일반형이 더 커요.</p>
+<table class="tr-table"><caption>일반형이 기본형보다 커지기 시작하는 한 달 교통비 (시차 시간 이용 없음)</caption><thead><tr><th scope="col">지역</th><th scope="col">이 금액을 넘으면 일반형이 더 커요</th></tr></thead><tbody><tr><th scope="row">수도권</th><td>일반·청소년 77,500원<br>청년·어르신·2자녀 78,571원<br>3자녀 이상 90,000원<br>저소득 96,359원</td></tr><tr><th scope="row">일반 지방권</th><td>일반·청소년 68,750원<br>청년·어르신·2자녀 71,428원<br>3자녀 이상 80,000원<br>저소득 85,653원</td></tr><tr><th scope="row">우대지원지역</th><td>일반·청소년 62,500원<br>청년·어르신·2자녀 64,285원<br>3자녀 이상 70,000원<br>저소득 74,946원</td></tr><tr><th scope="row">특별지원지역</th><td>일반·청소년 56,250원<br>청년·어르신·2자녀 57,142원<br>3자녀 이상 60,000원<br>저소득 64,239원</td></tr></tbody></table>
+<p>계산은 ‘기준금액 ÷ (1 − 환급률)’이에요. 수도권 일반 국민이면 62,000원 ÷ 0.8 = 77,500원이에요. 시차 출퇴근 시간에 많이 타는 달에는 기본형 환급률이 올라가므로 이 금액보다 더 써야 일반형이 앞서요.</p>
+<p>광역버스처럼 3천 원 이상인 이동이 섞여 있으면 플러스형도 비교해야 해요. 3천 원 미만 이동만으로 일반형 기준금액을 이미 넘었다면, 플러스형과 일반형의 차이는 ‘3천 원 이상 이동 금액 − 두 기준금액의 차이’예요. 두 기준금액의 차이는 수도권 일반 국민이 38,000원, 일반 국민의 나머지 지역이 40,000원, 다른 유형은 모든 지역에서 35,000원이에요. 3천 원 이상 이동 금액이 이 차이보다 크면 플러스형이 더 커요.</p>
+<h2 id="s5">상황별 환급액 예시</h2>
+<p>아래 표는 위 계산기에 같은 값을 넣어 확인한 결과예요(가운데 칸 단위는 원). 이용 횟수는 모두 15번 이상이고, 시차 시간 금액을 따로 적지 않은 줄은 0원으로 계산했어요.</p>
+<table class="tr-table"><caption>상황별 세 방식 환급액과 받는 금액</caption><thead><tr><th scope="col">상황</th><th scope="col">기본형 / 일반형 / 플러스형</th><th scope="col">받는 금액</th></tr></thead><tbody><tr><th scope="row">수도권 일반, 3천 원 미만 66,000원</th><td>13,200 / 4,000 / 0</td><td>13,200원 (기본형)</td></tr><tr><th scope="row">수도권 일반, 3천 원 미만 100,000원</th><td>20,000 / 38,000 / 0</td><td>38,000원 (일반형)</td></tr><tr><th scope="row">수도권 일반, 광역버스 132,000원</th><td>26,400 / 0 / 32,000</td><td>32,000원 (플러스형)</td></tr><tr><th scope="row">수도권 일반, 66,000원 중 시차 33,000원</th><td>23,100 / 4,000 / 0</td><td>23,100원 (기본형)</td></tr><tr><th scope="row">수도권 일반, 3천 원 미만 70,000원 + 이상 60,000원</th><td>26,000 / 8,000 / 30,000</td><td>30,000원 (플러스형)</td></tr><tr><th scope="row">수도권 청년, 3천 원 미만 75,000원</th><td>22,500 / 20,000 / 0</td><td>22,500원 (기본형)</td></tr><tr><th scope="row">수도권 저소득, 3천 원 미만 60,000원</th><td>31,980 / 15,000 / 0</td><td>31,980원 (기본형)</td></tr><tr><th scope="row">일반 지방권 일반, 3천 원 미만 70,000원</th><td>14,000 / 15,000 / 0</td><td>15,000원 (일반형)</td></tr><tr><th scope="row">특별지원지역 3자녀, 3천 원 미만 45,000원</th><td>22,500 / 15,000 / 0</td><td>22,500원 (기본형)</td></tr></tbody></table>
+<p>같은 66,000원을 써도 절반을 시차 출퇴근 시간에 타면 환급액이 13,200원에서 23,100원으로 늘어요. 시차 시간에 탄 33,000원에는 50%, 나머지 33,000원에는 20%가 붙기 때문이에요. 한 달에 12번만 탔다면 10만 원을 썼어도 받을 돈이 없어요.</p>
+<h2 id="s6">15번 조건과 이용 횟수 세는 법</h2>
+<p>환급은 매달 1일부터 말일까지 15번 이상 이용했을 때만 나와요. 가입한 첫 달은 15번이 안 돼도 지급해요. 횟수는 ‘통행’ 단위로 세요.</p>
+<ul><li><b>1번의 기준:</b> 대중교통 환승할인제도를 따라 처음 탄 뒤 환승한 것까지 포함해 다음에 새로 처음 탈 때까지를 1번으로 쳐요. 수도권은 최대 4번 환승, 5번 탑승까지 1번이 될 수 있어요.</li><li><b>3천 원 기준도 통행 단위:</b> 버스 한 번, 지하철 한 번의 요금이 아니라 환승까지 합친 그 이동의 총요금으로 일반형과 플러스형을 나눠요.</li><li><b>쌓이는 교통수단:</b> 버스(마을·시내·광역), 도시·광역철도(신분당선, GTX 포함), 공항철도 등이에요.</li><li><b>쌓이지 않는 교통수단:</b> 시외·고속·공항버스, KTX, SRT처럼 따로 표를 끊고 타는 교통수단은 빠져요.</li><li><b>월말 이용분:</b> 정산일까지 들어온 내역으로 계산해 28~31일에 탄 내역이 빠질 수 있어요. 빠진 금액은 다음 달 다시 계산해 15번이 확인되면 이월해서 줘요.</li></ul>
+<p>적립금은 실시간으로 바로 보이지 않고 카드를 쓴 뒤 최대 14일까지 걸릴 수 있어요. 앱이나 누리집 [MY > 적립금액]에서 이번 달 쌓인 금액을 확인할 수 있어요.</p>
+<h2 id="s7">시차 출퇴근 혜택과 2027년 바뀌는 점</h2>
+<p>시차 출퇴근 혜택은 출퇴근 혼잡 시간 앞뒤 1시간에 처음 타면 기본형 환급률을 30%p 올려 주는 제도예요. 시간은 오전 5시 30분~6시 30분, 9시~10시, 오후 4시~5시, 7시~8시이고, 처음 탄 시각(승차 기준)으로 보고, 갈아탄 시각은 따지지 않아요. 누리집 안내에 따르면 주말과 공휴일에도 적용돼요.</p>
+<p>이 혜택은 2026년 4월 추가경정예산으로 시작해 9월까지였어요. 국토교통부는 2026년 9월 28일 보도자료에서 12월까지 연장하고, 2027년에도 이어가기 위해 2027년 정부 예산안에 관련 예산을 반영했다고 밝혔어요. 정액형 기준금액에는 시차 혜택이 붙지 않아요.</p>
+<p>2027년 예산은 2026년 12월 2일 국회에서 확정됐어요. 국토교통부 발표를 보면 모두의카드 예산은 5,580억 원에서 8,720억 원으로 늘고, ‘지방권 혜택을 강화하고 청소년 유형을 신설’할 계획이에요. 다만 12월 9일 확인한 시점까지 2027년 1월부터 쓸 환급률, 기준금액, 시차 혜택 기간 같은 세부 운영 방안은 공식 발표가 없어요. 발표가 나오면 이 계산기도 고쳐 둘게요.</p>
+<p>청소년은 2026년 12월 1일 오전 9시부터 만 13세 이상이면 가입할 수 있게 됐어요. 만 13세는 보호자 동의를 받아야 하고, 청소년이 발급할 수 있는 카드는 따로 정해져 있어요. 지금 누리집 환급기준에서 청소년(만 13~18세)은 일반 국민과 같은 칸에 들어가 있어 계산기도 ‘일반·청소년’으로 묶었어요.</p>
+<h2 id="s8">가입하고 환급받는 순서</h2>
+<ol><li><b>카드를 준비해요.</b> 모두의카드(K-패스) 전용 카드를 카드사에서 발급받아요. 쓰던 K-패스 카드나 알뜰교통카드도 그대로 가입할 수 있어요. 대광위 안내에 적힌 발급사는 신한, 우리, 하나, 삼성, KB국민, 현대, NH농협, BC, 롯데, IBK기업, 광주은행, 케이뱅크, iM뱅크, 카카오뱅크, 카카오페이, 네이버페이 등이에요.</li><li><b>회원가입하고 카드를 등록해요.</b> 모두의카드 앱이나 누리집(korea-pass.kr)에서 카드 확인 → 약관 동의 → 본인인증 → 주소지·저소득·다자녀 확인 → 회원정보 입력 순서로 가입해요.</li><li><b>유형 혜택을 신청해요.</b> 다자녀나 저소득이라면 [MY] 메뉴에서 따로 신청하고 ‘혜택 적용 중’이 뜨는지 확인해요. 청년·어르신은 나이로 정해져요.</li><li><b>등록한 카드로 타요.</b> 한 달에 15번 이상 타면 돼요. 일반형·플러스형은 고르지 않아도 돼요.</li><li><b>다음 달에 돌려받아요.</b> 모두의카드는 이용한 다음 달 7영업일에 환급금을 카드사로 보내요. 실제 지급일과 지급 방식은 카드사마다 달라 누리집 ‘카드사별 지급방식’에서 확인해요.</li></ol>
+<p>이용 방법과 적립금 문의는 모두의카드 고객센터(031-427-4415), 정책 문의는 한국교통안전공단으로 해요. 계좌 변경이나 실제 지급일은 카드사에 물어요.</p>
+<h2 id="s9">자주 하는 실수와 주의할 점</h2>
+<ul><li><b>가입 전 이용분은 돌려받지 못해요.</b> 카드만 만들고 회원가입을 안 했다면 그동안 탄 내역은 소급되지 않아요.</li><li><b>다른 교통카드로 탄 건 빠져요.</b> 기후동행카드 같은 다른 카드로 탄 금액은 쌓이지 않아요. 국토교통부는 다른 교통카드 이용자가 환급을 받으려면 모두의카드를 발급받아 가입·등록해야 한다고 안내했어요. 나라사랑카드는 전용 카드 목록에 없어 등록할 수 없어요.</li><li><b>다자녀·저소득은 신청해야 해요.</b> 신청하지 않으면 일반 국민 환급률과 기준금액이 적용돼요.</li><li><b>충남 광역환승과 겹치지 않아요.</b> 일반형·플러스형으로 환급받은 달에는 충남 광역환승 환급금이 나오지 않아요.</li><li><b>15번은 통행 기준이에요.</b> 환승을 여러 번 해도 1번이에요. 월말에 15번 근처라면 한두 번 더 타는지가 환급 여부를 가를 수 있어요.</li></ul>
+<p>이 계산기는 국가 기준만 넣었어요. 경기·인천·전남광주 자치구·경남·울산은 청년 나이를 만 39세까지 넓히는 등 지자체가 추가 혜택을 따로 주고, 이 혜택은 별도 신청 없이 정산 때 자동으로 붙어요. 내 지역 혜택은 누리집 ‘지역별혜택소개’에서 확인하세요.</p>
+<h2 id="s10">함께 쓰면 좋은 계산기와 글</h2>
+<ul><li><a href="/salary/">연봉 실수령액 계산기</a>: 매달 손에 쥐는 월급에서 교통비가 차지하는 몫을 가늠해 보세요.</li><li><a href="/electricity/">주택용 전기요금 계산기</a>: 겨울철 고정 생활비인 전기요금도 함께 계산해요.</li><li><a href="/guide/energy-voucher/">에너지바우처 신청·사용법</a>: 난방비 지원을 받을 수 있는지 확인해요.</li><li><a href="/guide/culture-nuri/">문화누리카드 잔액조회·사용처</a>: 저소득층이라면 올해 남은 문화누리카드 금액도 챙겨요.</li><li><a href="/percent/">퍼센트 계산기</a>: 환급률이 내 교통비의 몇 %인지 직접 계산해 볼 수 있어요.</li></ul>
+<h2 id="check">한 번 더 확인하세요</h2><div class="checklist" data-check><p class="check-help">눌러서 하나씩 체크해 보세요. 체크한 내용은 어디에도 저장되지 않고, 화면을 닫으면 지워져요.</p><label class="ck"><input type="checkbox"><span>모두의카드 누리집이나 앱에 회원가입하고 카드를 등록했나요?</span></label><label class="ck"><input type="checkbox"><span>이번 달 이용이 15번(통행 기준) 이상인가요?</span></label><label class="ck"><input type="checkbox"><span>다자녀·저소득이라면 [MY] 메뉴에서 신청해 ‘혜택 적용 중’을 확인했나요?</span></label><label class="ck"><input type="checkbox"><span>내 주소지가 어느 지역 구분인지 확인했나요?</span></label><label class="ck"><input type="checkbox"><span>환급금이 들어오는 카드사와 지급 방식을 확인했나요?</span></label><p class="check-count" aria-live="polite"></p></div>
+<h2 id="faq">자주 묻는 질문</h2><dl class="faq"><dt>모두의카드와 K-패스는 다른 카드인가요?</dt><dd>모두의카드는 기존 K-패스에 새로 들어온 환급 방식의 이름이에요. 쓰던 K-패스 카드를 그대로 써도 되고, 모두의카드 누리집이나 앱에 회원가입하고 카드를 등록해야 환급이 쌓여요. 가입하기 전에 탄 내역은 소급되지 않아요.</dd><dt>일반형과 플러스형은 제가 골라야 하나요?</dt><dd>고르지 않아도 돼요. 매달 이용 내역으로 기본형, 일반형, 플러스형 환급액을 모두 계산하고 그중 가장 큰 하나를 자동으로 적용해요. 세 가지를 함께 받지는 못해요.</dd><dt>한 달에 15번을 못 타면 환급이 없나요?</dt><dd>네, 한 달(1일~말일)에 15번 이상 이용해야 환급금이 나와요. 가입한 첫 달만 15번이 안 돼도 지급해요. 월말에 탄 내역이 정산에서 빠져 15번이 안 된 경우에는 다음 달 다시 계산해 15번이 확인되면 이월해서 줘요.</dd><dt>수도권 직장인이 한 달 교통비 10만 원이면 얼마를 돌려받나요?</dt><dd>모두 한 번에 3천 원이 안 되는 이동이고 시차 출퇴근 시간에 타지 않았다면, 기본형은 10만 원의 20%인 2만 원이에요. 일반형은 10만 원에서 기준금액 6만 2천 원을 뺀 3만 8천 원이라 3만 8천 원을 받아요.</dd><dt>광역버스나 GTX를 타면 어떻게 계산하나요?</dt><dd>환승을 포함한 한 번의 이동 요금이 3천 원 이상이면 그 이동은 일반형 계산에서 빠지고 플러스형 계산에만 들어가요. 플러스형은 이런 이동까지 합친 전체 이용 금액에서 플러스형 기준금액(수도권 일반 국민 10만 원)을 뺀 만큼 돌려줘요.</dd><dt>시차 출퇴근 추가 환급은 언제까지인가요?</dt><dd>오전 5시 30분~6시 30분, 9시~10시, 오후 4시~5시, 7시~8시에 처음 승차하면 기본형 환급률이 30%p 올라가요. 국토교통부는 이 혜택을 2026년 12월까지 연장했고 2027년 정부 예산안에 관련 예산을 반영했다고 밝혔어요. 2027년 세부 기준은 공식 발표를 확인해야 해요.</dd><dt>청소년도 모두의카드에 가입할 수 있나요?</dt><dd>2026년 12월 1일부터 만 13세 이상이면 가입할 수 있어요. 만 13세는 보호자 동의가 필요하고, 청소년은 발급할 수 있는 카드가 따로 정해져 있어요. 지금 누리집 환급기준에서는 일반 국민과 같은 20%와 기준금액을 써요.</dd></dl>
+<h2 id="refs">참고한 공식 자료</h2><ol class="refs"><li><a href="https://www.molit.go.kr/mtc/USR/WPGE0201/m_37187/DTL.jsp" target="_blank" rel="noopener">국토교통부 대도시권광역교통위원회 「모두의카드」 정책 안내</a> <small>(2026-12-09 확인)</small></li><li><a href="https://korea-pass.kr/info/intro.do" target="_blank" rel="noopener">모두의카드 누리집 「모두의카드 소개」 환급기준·지원대상</a> <small>(2026-12-09 확인)</small></li><li><a href="https://korea-pass.kr/info/use_accm.do" target="_blank" rel="noopener">모두의카드 누리집 「적립안내」 계산 방법·통행 기준</a> <small>(2026-12-09 확인)</small></li><li><a href="https://korea-pass.kr/info/use_pay.do" target="_blank" rel="noopener">모두의카드 누리집 「환급안내」</a> <small>(2026-12-09 확인)</small></li><li><a href="https://korea-pass.kr/notice/faqList.do" target="_blank" rel="noopener">모두의카드 누리집 「자주묻는질문」 지역 구분표·시차 출퇴근·지급 시기</a> <small>(2026-12-09 확인)</small></li><li><a href="https://korea-pass.kr/notice/noticeList.do" target="_blank" rel="noopener">모두의카드 누리집 공지 「모두의카드 가입 연령 확대 안내」(2026-11-27)</a> <small>(2026-12-09 확인)</small></li><li><a href="https://www.korea.kr/common/download.do?fileId=198560469&amp;tblKey=GMN" target="_blank" rel="noopener">국토교통부 보도자료 「모두의카드 출퇴근 시차시간 혜택 계속 이어간다」(2026-09-28)</a> <small>(2026-12-09 확인)</small></li><li><a href="https://www.korea.kr/common/download.do?fileId=198496226&amp;tblKey=GMN" target="_blank" rel="noopener">국토교통부 보도자료 「반값 모두의카드 혜택 9월까지 이어진다」(2026-06-25)</a> <small>(2026-12-09 확인)</small></li><li><a href="https://www.korea.kr/news/policyFocusView.do?newsId=148977390&amp;pkgId=49500845" target="_blank" rel="noopener">대한민국 정책브리핑 「2027년 국토교통부 예산 역대 최대 69.4조 원 확정」(2026-12-07)</a> <small>(2026-12-09 확인)</small></li><li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148960648" target="_blank" rel="noopener">대한민국 정책브리핑 「모두의 카드」 문답(2026-03-17)</a> <small>(2026-12-09 확인)</small></li></ol>
+<div class="edit-info"><p class="edit-k">작성·수정 안내</p><ul><li>처음 쓴 날과 마지막 수정: 2026-12-09 (기본형·일반형·플러스형 환급액 비교 계산기와 지역 구분표 추가)</li><li>자료 확인: 2026-12-09</li><li>공식 자료를 참고해 쉬운 말로 직접 다시 정리했어요. 글을 쓰고 다듬을 때 AI 작성 보조 도구를 사용했고, 숫자와 기준은 공식 자료와 하나씩 대조했어요.</li><li>내 상황에 따라 실제 결과는 다를 수 있어요. 실제 환급액은 모두의카드 정산 결과와 카드사 지급 내역이 기준이고, 원 미만 끝수 처리 방법은 공식 안내에 없어 버림으로 계산했어요.</li><li>정부 기관과 관계없는 독립 사이트예요. <a href="/editorial/">편집 원칙 보기</a></li></ul></div>
+<div class="report"><b>내용이 바뀌었거나 오류가 있나요?</b><p>2027년 기준금액이나 환급률이 발표됐거나 링크가 열리지 않으면 알려 주세요. 문의에는 카드 번호나 주소 같은 개인 정보를 적지 마세요.</p><a class="btn-out" href="/contact/">오류·변경 알리기</a></div>
+<script>
+(()=>{'use strict';
+const TB=[[[62000,100000],[55000,90000],[45000,80000]],[[55000,95000],[50000,85000],[40000,75000]],[[50000,90000],[45000,80000],[35000,70000]],[[45000,85000],[40000,75000],[30000,65000]]];
+const TR=[200,300,500,533],RN=['수도권','일반 지방권','우대지원지역','특별지원지역'],GN=['일반·청소년','청년·어르신·2자녀','3자녀 이상','저소득'],NM=['기본형','일반형','플러스형'];
+function trCalc(rg,g,cnt,A,B,C,first){
+ const r=TR[g],b=TB[rg][Math.min(g,2)],tot=A+B;
+ const basic=Math.floor(((tot-C)*r+C*(r+300))/1000),gen=Math.max(0,A-b[0]),plus=Math.max(0,tot-b[1]);
+ const ok=cnt>=15||!!first,arr=[basic,gen,plus],mx=Math.max(basic,gen,plus),best=ok?mx:0;
+ const win=ok&&mx>0?arr.indexOf(mx):-1;
+ return {r,bg:b[0],bp:b[1],tot,basic,gen,plus,ok,best,win,arr,ties:win>=0?arr.filter(v=>v===mx).length:0};
+}
+window.trCalc=trCalc;
+if(typeof document==='undefined'||!document.getElementById('trForm'))return;
+const won=n=>n.toLocaleString('ko-KR')+'원',pct=r=>(r/10)+'%',man=v=>(v/10000)+'만';
+const $=id=>document.getElementById(id),form=$('trForm'),rgS=$('trRegion'),gS=$('trGroup'),cntI=$('trCnt'),aI=$('trA'),bI=$('trB'),cI=$('trC'),firstI=$('trFirst'),res=$('trRes'),err=$('trErr'),svg=$('trDraw');
+function draw(c,A,B,C){
+ const X0=68,W=112,mx=Math.max(c.tot,c.bp)*1.08,sw=v=>(v*W/mx).toFixed(1),sx=v=>(X0+v*W/mx).toFixed(1),cl=x=>Math.min(206,Math.max(52,x));
+ let g='<rect x="'+X0+'" y="8" width="'+W+'" height="18" rx="3" fill="#eef2ef"/>';
+ if(A>0)g+='<rect x="'+X0+'" y="8" width="'+sw(A)+'" height="18" fill="#3f8a6b"/>';
+ if(B>0)g+='<rect x="'+sx(A)+'" y="8" width="'+sw(B)+'" height="18" fill="#5b84b8"/>';
+ g+='<text x="4" y="22" font-size="14" font-weight="700" fill="#233a30">쓴 교통비</text>';
+ g+='<text x="256" y="22" font-size="13" text-anchor="end" fill="#233a30">'+won(c.tot)+'</text>';
+ g+='<line x1="'+sx(c.bg)+'" y1="3" x2="'+sx(c.bg)+'" y2="31" stroke="#c8862a" stroke-width="2" stroke-dasharray="3 2"/>';
+ g+='<line x1="'+sx(c.bp)+'" y1="3" x2="'+sx(c.bp)+'" y2="31" stroke="#8a2439" stroke-width="2" stroke-dasharray="3 2"/>';
+ g+='<text x="'+cl(+sx(c.bg))+'" y="43" font-size="12.5" text-anchor="middle" fill="#8a5a12">일반형 기준 '+man(c.bg)+'</text>';
+ g+='<text x="'+cl(+sx(c.bp))+'" y="56" font-size="12.5" text-anchor="middle" fill="#8a2439">플러스형 기준 '+man(c.bp)+'</text>';
+ c.arr.forEach((v,i)=>{const y=66+i*26,w=i===c.win,col=!c.ok?'#d3d8d5':w?'#2f6f57':'#bcd5c8';
+  g+='<text x="4" y="'+(y+12)+'" font-size="14"'+(w?' font-weight="700"':'')+' fill="#233a30">'+NM[i]+'</text>';
+  g+='<rect x="'+X0+'" y="'+y+'" width="'+Math.max(v>0?2:0,+sw(v))+'" height="15" rx="2" fill="'+col+'"/>';
+  g+='<text x="256" y="'+(y+12)+'" font-size="13"'+(w?' font-weight="700"':'')+' text-anchor="end" fill="'+(w?'#1f5a43':'#4a5a52')+'">'+(w?'받음 ':'')+won(v)+'</text>';});
+ g+='<rect x="4" y="146" width="10" height="10" fill="#3f8a6b"/><text x="18" y="155" font-size="12.5" fill="#233a30">1회 3천 원 미만</text><rect x="100" y="146" width="10" height="10" fill="#5b84b8"/><text x="114" y="155" font-size="12.5" fill="#233a30">1회 3천 원 이상</text>';
+ svg.innerHTML=g;
+ svg.setAttribute('aria-label','한 달 교통비 '+won(c.tot)+'(1회 3천 원 미만 '+won(A)+', 3천 원 이상 '+won(B)+'). 기본형 '+won(c.basic)+', 일반형 '+won(c.gen)+', 플러스형 '+won(c.plus)+'. '+(c.ok?'받는 금액 '+won(c.best)+'.':'15번 미만이라 환급 없음.'));
+}
+function msgOf(el){const v=el.validity;
+ if(el===cntI){if(v.valueMissing)return '이용 횟수를 넣어 주세요.';if(v.badInput||v.stepMismatch)return '이용 횟수는 0 이상의 정수로 넣어 주세요.';return '이용 횟수는 0번에서 300번 사이로 넣어 주세요.';}
+ const nm=el===aI?'3천 원 미만 이동 금액':el===bI?'3천 원 이상 이동 금액':'시차 시간 금액';
+ if(v.customError)return el.validationMessage;
+ if(v.valueMissing)return nm+'을 넣어 주세요. 없으면 0을 넣어요.';
+ if(v.badInput||v.stepMismatch)return nm+'은 원 단위 정수로 넣어 주세요.';
+ if(v.rangeUnderflow)return nm+'은 0원 이상으로 넣어 주세요.';
+ return nm+'이 너무 커요. 한 달 금액을 원 단위로 넣었는지 확인해 주세요.';}
+function render(){
+ cI.setCustomValidity('');
+ if(aI.validity.valid&&bI.validity.valid&&cI.validity.valid&&cI.valueAsNumber>aI.valueAsNumber+bI.valueAsNumber)cI.setCustomValidity('시차 시간 금액은 전체 이용 금액보다 클 수 없어요.');
+ const bad=[cntI,aI,bI,cI].filter(el=>!el.validity.valid),msg=bad.map(msgOf).join(' ');
+ err.hidden=!msg;if(err.textContent!==msg)err.textContent=msg;
+ res.classList.toggle('show',!bad.length);if(bad.length)return;
+ const rg=+rgS.value,g=+gS.value,cnt=cntI.valueAsNumber,A=aI.valueAsNumber,B=bI.valueAsNumber,C=cI.valueAsNumber,first=firstI.checked;
+ const c=trCalc(rg,g,cnt,A,B,C,first);
+ $('trBig').textContent=won(c.best);
+ $('trBigS').textContent=!c.ok?'(15번 미만)':c.win<0?'(세 방식 모두 0원)':'('+NM[c.win]+(c.ties>1?' 등 같은 금액':'')+')';
+ draw(c,A,B,C);
+ let s='';
+ if(!c.ok)s='이번 달 이용이 '+cnt+'번이라 15번에 못 미쳐 환급이 없어요. 계산대로라면 '+NM[c.arr.indexOf(Math.max(...c.arr))]+' '+won(Math.max(...c.arr))+'이 나올 달이에요. 가입 첫 달이면 15번이 안 돼도 받아요.';
+ else if(c.win<0)s='쓴 돈이 0원이라 세 방식 모두 0원이에요.';
+ else{
+  s=NM[c.win]+' '+won(c.best)+'이 가장 커서 이 금액을 받아요'+(c.ties>1?'(같은 금액인 방식이 있어요)':'')+'. ';
+  if(c.win===0)s+=C>0?'기본형은 '+won(c.tot-C)+'에 '+pct(c.r)+', 시차 시간 '+won(C)+'에 '+pct(c.r+300)+'를 곱한 금액이에요.':'기본형은 '+won(c.tot)+'에 환급률 '+pct(c.r)+'를 곱한 금액이에요.';
+  else if(c.win===1)s+='1회 3천 원 미만 이동 '+won(A)+'이 일반형 기준 '+won(c.bg)+'을 넘은 만큼이에요.';
+  else s+='전체 이용 금액 '+won(c.tot)+'이 플러스형 기준 '+won(c.bp)+'을 넘은 만큼이에요.';
+  if(c.win===0&&A<c.bg&&B===0)s+=' 3천 원 미만 이동이 기준 '+won(c.bg)+'에 '+won(c.bg-A)+' 모자라 일반형은 아직 0원이에요.';
+ }
+ $('trExplain').textContent=s;
+ $('trCntT').textContent=cnt+'번 · '+(cnt>=15?'15번 이상이라 환급 대상':first?'가입 첫 달이라 환급 대상':'15번 미만이라 환급 없음');
+ $('trTotT').textContent=won(c.tot)+' (3천 원 미만 '+won(A)+' + 3천 원 이상 '+won(B)+')';
+ $('trBasicT').textContent=(C>0?won(c.tot-C)+' × '+pct(c.r)+' + '+won(C)+' × '+pct(c.r+300):won(c.tot)+' × '+pct(c.r))+' = '+won(c.basic);
+ $('trGenT').textContent=A>c.bg?won(A)+' − '+won(c.bg)+' = '+won(c.gen):won(A)+'이 기준 '+won(c.bg)+' 이하라 0원';
+ $('trPlusT').textContent=c.tot>c.bp?won(c.tot)+' − '+won(c.bp)+' = '+won(c.plus):won(c.tot)+'이 기준 '+won(c.bp)+' 이하라 0원';
+ $('trBestT').textContent=won(c.best)+(c.win>=0&&c.ok?' ('+NM[c.win]+')':'');
+ $('trNetT').textContent=won(c.tot-c.best);
+ $('trStd').textContent=RN[rg]+' · '+GN[g]+' · 환급률 '+pct(c.r)+'(시차 '+pct(c.r+300)+')';
+}
+form.addEventListener('input',render);form.addEventListener('change',render);form.addEventListener('invalid',e=>e.preventDefault(),true);
+form.addEventListener('submit',e=>{e.preventDefault();render();if(res.getBoundingClientRect().top>innerHeight*.52)res.scrollIntoView({block:'start'});});
+form.querySelectorAll('[data-tr-ex]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.trEx.split(',');rgS.value=v[0];gS.value=v[1];cntI.value=v[2];aI.value=v[3];bI.value=v[4];cI.value=v[5];firstI.checked=false;aI.dispatchEvent(new Event('input',{bubbles:true}));bI.dispatchEvent(new Event('input',{bubbles:true}));cI.dispatchEvent(new Event('input',{bubbles:true}));render();}));
+render();
+})();
+</script>
+</div></main>
+<footer><div class="wrap">
+<div><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a><a href="/editorial/">편집 원칙</a></div>
+<p>든든 생활계산기의 계산 결과는 참고용이에요. 연금·세금 등 중요한 결정은 해당 기관에 꼭 다시 확인해 주세요.</p>
+<p>© 2026 든든 생활계산기</p>
+</div></footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
