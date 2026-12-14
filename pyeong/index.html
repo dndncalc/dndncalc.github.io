@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 <!-- 애드센스 승인 후 여기에 광고 코드 넣기 -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"84㎡는 몇 평인가요?","acceptedAnswer":{"@type":"Answer","text":"전용면적 84㎡는 약 25.4평이에요. 흔히 34평형이라고 부르는 건 공용 부분을 더한 공급면적 기준이에요."}},{"@type":"Question","name":"1평은 정확히 몇 제곱미터인가요?","acceptedAnswer":{"@type":"Answer","text":"1평은 400÷121㎡, 약 3.3058㎡예요."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"84㎡는 몇 평인가요?","acceptedAnswer":{"@type":"Answer","text":"전용면적 84㎡는 약 25.4평이에요. 흔히 34평형이라고 부르는 건 공용 부분을 더한 공급면적 기준이에요."}},{"@type":"Question","name":"1평은 정확히 몇 제곱미터인가요?","acceptedAnswer":{"@type":"Answer","text":"1평은 400÷121㎡, 약 3.3058㎡예요."}},{"@type":"Question","name":"59㎡는 몇 평인가요?","acceptedAnswer":{"@type":"Answer","text":"전용면적 59㎡는 약 17.85평이에요. 분양 광고에서 흔히 24평형, 25평형이라고 부르던 크기예요."}},{"@type":"Question","name":"30평은 몇 제곱미터인가요?","acceptedAnswer":{"@type":"Answer","text":"30평은 약 99.17㎡예요. 30에 3.3058을 곱해서 구해요. 이 숫자가 공급면적 기준인지 전용면적 기준인지에 따라 집 안 넓이는 달라져요."}},{"@type":"Question","name":"전용면적과 공급면적은 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"전용면적은 현관문 안쪽, 우리 집만 쓰는 넓이예요. 공급면적은 여기에 계단·복도·현관 같은 지상층 공용면적을 더한 넓이예요. 아파트 입주자모집공고는 세대별 면적을 주거전용면적으로 표시해야 해요."}},{"@type":"Question","name":"평 단위는 법으로 쓰면 안 되나요?","acceptedAnswer":{"@type":"Answer","text":"평은 계량에 관한 법률이 정한 법정단위가 아니에요. 국가기술표준원은 넓이에 제곱미터(㎡)를 쓰라고 안내하고, 평을 사용 금지 단위로 분류해요. 광고나 계약서에는 ㎡로 적고, 평은 이해를 돕는 참고 숫자로만 보세요."}},{"@type":"Question","name":"등기부등본 면적은 전용면적인가요?","acceptedAnswer":{"@type":"Answer","text":"아파트 같은 집합건물 등기사항증명서의 '전유부분' 면적은 우리 집만 쓰는 부분의 면적이라 전용면적에 가까운 숫자예요. 분양 공고와 소수점이 조금 다를 수 있으니 거래나 세금 일에는 서류에 적힌 숫자를 그대로 쓰세요."}}]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -39,15 +39,19 @@
 <div><label for="m2">제곱미터(㎡)</label><input id="m2" type="number" inputmode="decimal" placeholder="예: 84" oninput="fromM2()"></div>
 </div>
 <div class="result show" id="res" data-autoscroll="live">평이나 제곱미터 중 아는 쪽에 숫자를 넣으면 바로 바뀌어요.</div>
+<figure id="pyFig" hidden style="margin:14px 0 0">
+<svg id="pyDraw" viewBox="0 0 320 96" width="100%" style="max-width:420px;display:block" role="img" aria-label="넣은 면적과 전용 59㎡·84㎡ 넓이 비교"></svg>
+<figcaption id="pyExplain" style="margin-top:6px"></figcaption>
+</figure>
 </div>
 <section class="answer" aria-label="먼저 보는 답">
 <p class="answer-k">먼저 보는 답</p>
 <ul>
-<li>1평은 약 3.3058㎡예요(정확히 400÷121㎡). 평이나 ㎡ 중 하나만 넣으면 다른 쪽이 바로 나와요(소수 둘째 자리까지).</li>
+<li>1평은 약 3.3058㎡예요(정확히 400÷121㎡). 평이나 ㎡ 중 하나만 넣으면 다른 쪽이 바로 나와요(소수 둘째 자리까지). 아래 막대그림은 넣은 넓이를 전용 59㎡·84㎡ 아파트와 견줘 보여 줘요.</li>
 <li>'34평형'처럼 부르는 건 계단·복도 같은 공용 부분까지 더한 공급면적이라, 전용면적으로 계산한 평수보다 커요. 전용 84㎡는 약 25.4평이에요.</li>
 </ul>
 <div class="btns"><a class="btn-out" href="https://rt.molit.go.kr/" target="_blank" rel="noopener">국토교통부 실거래가 공개시스템 ↗</a></div>
-<p class="answer-date">자료 확인 2026-11-04 · 정부 기관 누리집은 새 창으로 열려요</p>
+<p class="answer-date">자료 확인 2026-12-14 · 정부 기관 누리집은 새 창으로 열려요</p>
 </section>
 
 <nav class="toc" aria-label="이 글의 차례">
@@ -55,6 +59,13 @@
 <ol>
 <li><a href="#s1">평수 계산법</a></li>
 <li><a href="#s2">자주 보는 아파트 면적</a></li>
+<li><a href="#s3">평 ↔ ㎡ 빠른 환산표</a></li>
+<li><a href="#s4">전용·공용·공급·계약면적, 무엇이 다를까</a></li>
+<li><a href="#s5">공급면적 평수로 착각하는 경우</a></li>
+<li><a href="#s6">등기부등본·건축물대장 면적 보는 법</a></li>
+<li><a href="#s7">평이라는 단위, 지금도 써도 될까</a></li>
+<li><a href="#s8">자주 하는 실수와 주의할 점</a></li>
+<li><a href="#s9">함께 쓰면 좋은 계산기와 글</a></li>
 <li><a href="#check">한 번 더 확인하세요</a></li>
 <li><a href="#faq">자주 묻는 질문</a></li>
 <li><a href="#refs">참고한 공식 자료</a></li>
@@ -63,6 +74,7 @@
 
 <h2 id="s1">평수 계산법</h2>
 <p><b>1평은 약 3.3058㎡</b>예요(정확히는 400÷121㎡). 그래서 제곱미터를 평으로 바꿀 때는 3.3058로 나누고, 평을 제곱미터로 바꿀 때는 3.3058을 곱하면 돼요. 간단히 <b>㎡ × 0.3025 = 평</b>으로 계산해도 거의 같아요.</p>
+<p>400÷121이라는 숫자는 옛 길이 단위에서 나왔어요. 1평은 사방 6자(한 변이 약 1.818m)인 정사각형 넓이예요. 한 변 1.818m를 두 번 곱하면 약 3.3058㎡가 돼요. 머릿속으로 어림할 때는 '평에 3.3을 곱한다', '㎡에 0.3을 곱한다'고 기억해 두면 편해요.</p>
 <h2 id="s2">자주 보는 아파트 면적</h2>
 <table>
 <tr><th>전용면적</th><th>전용 평수</th><th>흔히 부르는 공급 평형</th></tr>
@@ -78,24 +90,121 @@ function show(p,m){document.getElementById('res').innerHTML='<div class="big">'+
 function fromPy(){var p=parseFloat(document.getElementById('py').value);if(isNaN(p)){return;}var m=p*K;document.getElementById('m2').value=Math.round(m*100)/100;show(p,m);}
 function fromM2(){var m=parseFloat(document.getElementById('m2').value);if(isNaN(m)){return;}var p=m/K;document.getElementById('py').value=Math.round(p*100)/100;show(p,m);}
 </script>
+<script>
+(function(){
+var i1=document.getElementById('py'),i2=document.getElementById('m2'),fig=document.getElementById('pyFig'),sv=document.getElementById('pyDraw'),ex=document.getElementById('pyExplain'),Q=400/121;
+function g(n){return (Math.round(n*100)/100).toLocaleString('ko-KR');}
+function draw(m){if(isNaN(m)||m<=0){fig.hidden=true;return;}fig.hidden=false;
+var rows=[['넣은 면적',m,'#2f6fd6'],['전용 59㎡',59,'#9aa6b2'],['전용 84㎡',84,'#9aa6b2']],mx=Math.max(m,84),h='';
+rows.forEach(function(r,k){var y=6+k*30,w=Math.max(2,Math.round(150*r[1]/mx));h+='<text x="0" y="'+(y+15)+'" font-size="14" fill="#222">'+r[0]+'</text><rect x="74" y="'+(y+2)+'" width="'+w+'" height="18" fill="'+r[2]+'"></rect><text x="'+(78+w)+'" y="'+(y+15)+'" font-size="14" fill="#222">'+g(r[1]/Q)+'평</text>';});
+sv.innerHTML=h;var p=m/Q,d=m-84;
+sv.setAttribute('aria-label','넣은 면적 '+g(m)+'㎡는 '+g(p)+'평, 전용 59㎡는 17.85평, 전용 84㎡는 25.41평');
+ex.textContent=g(m)+'㎡는 '+g(p)+'평이에요. '+(Math.abs(d)<0.005?'전용 84㎡(25.41평)와 같은 넓이예요.':'전용 84㎡(25.41평)보다 '+g(Math.abs(d))+'㎡('+g(Math.abs(d)/Q)+'평) '+(d>0?'넓어요.':'좁아요.'));}
+i1.addEventListener('input',function(){var p=parseFloat(i1.value);draw(isNaN(p)?NaN:p*Q);});
+i2.addEventListener('input',function(){draw(parseFloat(i2.value));});
+})();
+</script>
+<p>59㎡와 84㎡가 자주 보이는 데는 이유가 있어요. 주택법은 주거전용면적이 한 세대당 85㎡ 이하(수도권이 아닌 도시지역 밖 읍·면은 100㎡ 이하)인 주택을 국민주택규모로 정해요. 이 85㎡ 기준에 맞춘 84㎡형, 그보다 작은 59㎡형을 분양 공고에서 흔히 볼 수 있어요.</p>
+
+<h2 id="s3">평 ↔ ㎡ 빠른 환산표</h2>
+<p>계산기와 같은 식(1평 = 400÷121㎡)으로 구해 소수 둘째 자리에서 반올림했어요.</p>
+<table>
+<tr><th>제곱미터</th><th>평</th><th>평</th><th>제곱미터</th></tr>
+<tr><td>33㎡</td><td>9.98평</td><td>10평</td><td>33.06㎡</td></tr>
+<tr><td>39㎡</td><td>11.8평</td><td>20평</td><td>66.12㎡</td></tr>
+<tr><td>49㎡</td><td>14.82평</td><td>24평</td><td>79.34㎡</td></tr>
+<tr><td>59㎡</td><td>17.85평</td><td>25평</td><td>82.64㎡</td></tr>
+<tr><td>74㎡</td><td>22.38평</td><td>30평</td><td>99.17㎡</td></tr>
+<tr><td>84㎡</td><td>25.41평</td><td>32평</td><td>105.79㎡</td></tr>
+<tr><td>99㎡</td><td>29.95평</td><td>34평</td><td>112.4㎡</td></tr>
+<tr><td>114㎡</td><td>34.48평</td><td>40평</td><td>132.23㎡</td></tr>
+<tr><td>135㎡</td><td>40.84평</td><td>50평</td><td>165.29㎡</td></tr>
+</table>
+
+<h2 id="s4">전용·공용·공급·계약면적, 무엇이 다를까</h2>
+<p>아파트 분양 공고와 매물 광고에는 면적 이름이 여러 개 나와요. 법령에 정의가 있는 것과 업계에서 굳어진 말을 나눠 정리했어요.</p>
+<table>
+<tr><th>이름</th><th>뜻</th><th>근거</th></tr>
+<tr><td>주거전용면적(전용면적)</td><td>주거 용도로만 쓰는 넓이. 공동주택은 외벽의 안쪽 선을 기준으로 재요.</td><td>주택법 시행규칙 제2조</td></tr>
+<tr><td>주거공용면적</td><td>계단, 복도, 현관 등 지상층에서 여러 세대가 같이 쓰는 넓이</td><td>주택공급에 관한 규칙 제21조 제5항</td></tr>
+<tr><td>그 밖의 공용면적</td><td>지하층, 관리사무소, 노인정 등 나머지 공용면적</td><td>주택공급에 관한 규칙 제21조 제5항</td></tr>
+<tr><td>공급면적</td><td>사업주체가 공급하는 주택의 바닥면적. 흔히 전용면적 + 주거공용면적으로 셈해요.</td><td>주택공급에 관한 규칙 제2조 제5호</td></tr>
+<tr><td>계약면적</td><td>공급면적에 그 밖의 공용면적을 더한 넓이로 흔히 써요.</td><td>업계에서 쓰는 말</td></tr>
+</table>
+<p>주택공급에 관한 규칙은 입주자모집공고에 세대별 면적을 <b>주거전용면적으로</b> 표시하라고 정해요. 공용면적은 따로 적을 수 있어요. 그래서 분양 공고의 '84㎡형'은 보통 전용면적이에요. 발코니는 외벽 바깥에 붙은 공간이라 전용면적에도 공급면적에도 들어가지 않는 경우가 많아요. 흔히 '서비스면적'이라고 불러요.</p>
+
+<h2 id="s5">공급면적 평수로 착각하는 경우</h2>
+<p>'34평 아파트'를 듣고 34평 넓이 집을 떠올리면 실제 집 안이 생각보다 좁게 느껴져요. 예를 들어 공급면적 110㎡, 전용면적 84㎡인 집을 견줘 볼게요.</p>
+<table>
+<tr><th>기준</th><th>면적</th><th>평으로 바꾸면</th></tr>
+<tr><td>공급면적</td><td>110㎡</td><td>약 33.27평</td></tr>
+<tr><td>전용면적</td><td>84㎡</td><td>약 25.41평</td></tr>
+<tr><td>전용률(전용 ÷ 공급)</td><td colspan="2">84 ÷ 110 = 약 76.4%</td></tr>
+</table>
+<p>평당 가격을 셈할 때도 기준을 맞춰야 해요. 9억 원짜리 집을 34평으로 나누면 평당 약 2,647만 원이지만, 전용 25.41평으로 나누면 평당 약 3,542만 원이에요. 두 집을 비교할 때는 둘 다 전용면적으로, 단위는 ㎡로 맞춰 놓고 보세요. 국토교통부 실거래가 공개시스템에도 거래 금액과 함께 전용면적이 ㎡로 나와요.</p>
+<p>오피스텔은 아파트보다 전용률이 낮은 경우가 많아 같은 '평형'이라도 실제 넓이 차이가 더 커요. 분양 자료의 전용면적 ㎡ 숫자를 이 계산기에 넣어 평으로 바꿔 보면 감이 잡혀요.</p>
+
+<h2 id="s6">등기부등본·건축물대장 면적 보는 법</h2>
+<p>집 넓이를 서류로 확인할 때는 아래 순서로 보면 쉬워요.</p>
+<ol>
+<li>아파트 같은 집합건물 등기사항증명서에서 '전유부분의 건물의 표시' 칸을 찾아요. 여기 적힌 면적이 우리 집만 쓰는 부분이에요.</li>
+<li>숫자는 ㎡로 적혀 있어요. 이 숫자를 계산기 ㎡ 칸에 넣으면 평수가 나와요.</li>
+<li>'대지권의 표시' 칸의 숫자는 땅 지분이에요. 집 안 넓이와 다른 숫자라 섞어 쓰지 않아요.</li>
+<li>건축물대장(전유부)에도 전용 넓이와 공용 넓이가 따로 적혀 있어요. 분양 공고와 소수점이 조금 다를 수 있으니, 거래나 세금 일에는 서류의 숫자를 그대로 써요.</li>
+</ol>
+
+<h2 id="s7">평이라는 단위, 지금도 써도 될까</h2>
+<p>국가기술표준원 안내에 따르면 우리나라는 1961년 「계량에 관한 법률」로 국제단위계(미터법)를 받아들이고 법정단위가 아닌 단위의 사용을 금지했어요. 넓이는 제곱미터(㎡), 제곱킬로미터(㎢), 헥타르(ha)를 쓰고, 평과 마지기, 에이커는 사용 금지 단위(비법정단위)로 분류돼요. 같은 안내에 '1평 ≒ 3.3058㎡'라는 환산 값도 나와요.</p>
+<p>그래서 분양 광고, 매물 광고, 계약서에는 ㎡로 적어야 해요. 다만 집에서 넓이를 가늠할 때는 아직 평이 익숙한 분이 많아요. 이 계산기는 공식 숫자인 ㎡를 평으로 바꿔 이해를 돕는 도구로 써 주세요.</p>
+
+<h2 id="s8">자주 하는 실수와 주의할 점</h2>
+<ul>
+<li><b>공급 평형을 전용 평수로 알기</b>: '34평형'은 공용 부분이 더해진 숫자예요. 집 안 넓이는 전용면적으로 확인해요.</li>
+<li><b>3.3을 곱할지 나눌지 헷갈리기</b>: 평 → ㎡는 곱하고, ㎡ → 평은 나눠요. 평 숫자가 ㎡ 숫자보다 항상 작아요.</li>
+<li><b>방 한 칸 넓이를 평으로 바로 짐작하기</b>: 가로 3m, 세로 4m 방은 12㎡이고 약 3.63평이에요. 길이를 곱해 ㎡를 먼저 구한 뒤 바꿔요.</li>
+<li><b>대지 지분과 집 넓이 섞기</b>: 등기부의 대지권 면적은 땅 몫이에요. 집 안 넓이로 착각하지 않아요.</li>
+<li><b>평당 가격 기준 섞기</b>: 한 집은 공급면적, 다른 집은 전용면적으로 나누면 비교가 틀어져요.</li>
+<li><b>소수점 반올림</b>: 이 계산기는 소수 둘째 자리에서 반올림해요. 서류에 적을 때는 원래 ㎡ 숫자를 그대로 써요.</li>
+</ul>
+
+<h2 id="s9">함께 쓰면 좋은 계산기와 글</h2>
+<ul>
+<li><a href="/brokerage-fee/">부동산 중개수수료 계산기</a>: 매매·전세 금액으로 중개보수 상한을 볼 때</li>
+<li><a href="/loan/">대출 이자 계산기</a>: 집을 살 때 대출 원리금이 얼마인지 볼 때</li>
+<li><a href="/interest/">예금·적금 이자 계산기</a>: 이사 자금을 모으는 동안 이자를 볼 때</li>
+<li><a href="/guide/housing-pension/">주택연금 안내</a>: 사는 집을 담보로 평생 연금을 받는 방법이 궁금할 때</li>
+<li><a href="/guide/comprehensive-property-tax/">종합부동산세 안내</a>: 집값과 세금 기준을 확인할 때</li>
+<li><a href="/guide/monthly-rent-tax-credit/">월세 세액공제 안내</a>: 월세를 내는 집의 공제 조건과 신청 방법을 볼 때</li>
+</ul>
+
 <h2 id="check">한 번 더 확인하세요</h2>
 <div class="checklist" data-check>
 <p class="check-help">눌러서 하나씩 체크해 보세요. 체크한 내용은 어디에도 저장되지 않고, 화면을 닫으면 지워져요.</p>
 <label class="ck"><input type="checkbox"><span>넣은 숫자가 전용면적인지 공급면적인지 확인했나요?</span></label>
 <label class="ck"><input type="checkbox"><span>공급 평형은 단지마다 달라요. 우리 집 면적은 분양 자료나 거래 신고 자료의 전용면적으로 확인했나요?</span></label>
+<label class="ck"><input type="checkbox"><span>등기부의 대지권 면적(땅 지분)을 집 넓이로 넣지 않았나요?</span></label>
+<label class="ck"><input type="checkbox"><span>계약서·신고서에는 평 말고 ㎡ 숫자를 그대로 적었나요?</span></label>
 <label class="ck"><input type="checkbox"><span>결과는 소수 둘째 자리에서 반올림한 값이에요.</span></label>
 <p class="check-count" aria-live="polite"></p>
 </div>
 
-<h2 id="faq">자주 묻는 질문</h2><dl class="faq"><dt>84㎡는 몇 평인가요?</dt><dd>전용면적 84㎡는 약 25.4평이에요. 흔히 34평형이라고 부르는 건 공용 부분을 더한 공급면적 기준이에요.</dd><dt>1평은 정확히 몇 제곱미터인가요?</dt><dd>1평은 400÷121㎡, 약 3.3058㎡예요.</dd></dl>
+<h2 id="faq">자주 묻는 질문</h2><dl class="faq"><dt>84㎡는 몇 평인가요?</dt><dd>전용면적 84㎡는 약 25.4평이에요. 흔히 34평형이라고 부르는 건 공용 부분을 더한 공급면적 기준이에요.</dd><dt>1평은 정확히 몇 제곱미터인가요?</dt><dd>1평은 400÷121㎡, 약 3.3058㎡예요.</dd><dt>59㎡는 몇 평인가요?</dt><dd>전용면적 59㎡는 약 17.85평이에요. 분양 광고에서 흔히 24평형, 25평형이라고 부르던 크기예요.</dd><dt>30평은 몇 제곱미터인가요?</dt><dd>30평은 약 99.17㎡예요. 30에 3.3058을 곱해서 구해요. 이 숫자가 공급면적 기준인지 전용면적 기준인지에 따라 집 안 넓이는 달라져요.</dd><dt>전용면적과 공급면적은 어떻게 다른가요?</dt><dd>전용면적은 현관문 안쪽, 우리 집만 쓰는 넓이예요. 공급면적은 여기에 계단·복도·현관 같은 지상층 공용면적을 더한 넓이예요. 아파트 입주자모집공고는 세대별 면적을 주거전용면적으로 표시해야 해요.</dd><dt>평 단위는 법으로 쓰면 안 되나요?</dt><dd>평은 계량에 관한 법률이 정한 법정단위가 아니에요. 국가기술표준원은 넓이에 제곱미터(㎡)를 쓰라고 안내하고, 평을 사용 금지 단위로 분류해요. 광고나 계약서에는 ㎡로 적고, 평은 이해를 돕는 참고 숫자로만 보세요.</dd><dt>등기부등본 면적은 전용면적인가요?</dt><dd>아파트 같은 집합건물 등기사항증명서의 '전유부분' 면적은 우리 집만 쓰는 부분의 면적이라 전용면적에 가까운 숫자예요. 분양 공고와 소수점이 조금 다를 수 있으니 거래나 세금 일에는 서류에 적힌 숫자를 그대로 쓰세요.</dd></dl>
 <h2 id="refs">참고한 공식 자료</h2>
-<p class="src">이 계산기는 단위 환산(1평 = 400÷121㎡)이라 따로 참고한 기관 자료가 없어요. 위 버튼은 아파트 전용면적을 확인할 때 쓸 수 있는 공식 누리집이에요.</p>
+<ol class="refs">
+<li><a href="https://www.kats.go.kr/content.do?cmsid=78" target="_blank" rel="noopener">국가기술표준원 「법정단위 FAQ」 (평은 비법정단위, 넓이는 ㎡ 사용, 1평 ≒ 3.3058㎡)</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%84%EB%9F%89%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0/%EC%A0%9C6%EC%A1%B0" target="_blank" rel="noopener">「계량에 관한 법률」 제6조 (법정단위가 아닌 단위의 사용 금지), 국가법령정보센터</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1020910257" target="_blank" rel="noopener">「주택공급에 관한 규칙」 제2조 제5호 (주택공급면적 = 공급하는 주택의 바닥면적), 국가법령정보센터</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1030377409" target="_blank" rel="noopener">「주택공급에 관한 규칙」 제21조 제5항 (세대별 면적은 주거전용면적으로 표시, 주거공용·그 밖의 공용면적), 국가법령정보센터</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1034225659" target="_blank" rel="noopener">「주택법 시행규칙」 제2조 (주거전용면적 산정: 공동주택은 외벽 내부선 기준), 국가법령정보센터</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033500883" target="_blank" rel="noopener">「주택법」 제2조 제6호 (국민주택규모: 주거전용면적 85㎡ 이하, 비도시 읍·면 100㎡ 이하), 국가법령정보센터</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://rt.molit.go.kr/" target="_blank" rel="noopener">국토교통부 「실거래가 공개시스템」 (거래 금액과 전용면적 ㎡ 확인)</a> <small>(2026-12-14 확인)</small></li>
+</ol>
 
 <div class="edit-info">
 <p class="edit-k">작성·수정 안내</p>
 <ul>
-<li>처음 쓴 날 2026-11-04 · 마지막 수정 2026-11-12 (읽기 쉽게 먼저 보는 답·차례·체크리스트를 더함, 본문 내용과 숫자는 그대로)</li>
-<li>자료 확인 2026-11-04: 위 공식 자료를 보고 숫자와 기준을 확인했어요.</li>
+<li>처음 쓴 날 2026-11-04 · 마지막 수정 2026-12-14 (본문 보강: 1평 = 400÷121㎡ 유래, 평↔㎡ 빠른 환산표, 전용·공용·공급·계약면적 표, 공급면적 착각 사례, 등기부 면적 보는 법, 평 단위 법정단위 안내, 자주 하는 실수, 함께 쓰면 좋은 계산기, 질문 5개 추가, 넓이 비교 막대그림, 공식 자료 7건)</li>
+<li>자료 확인 2026-12-14: 위 공식 자료를 보고 숫자와 기준을 확인했어요.</li>
 <li>공식 자료를 참고해 쉬운 말로 직접 다시 정리했어요. 글을 쓰고 다듬을 때 AI 작성 보조 도구를 사용했고, 숫자와 기준은 공식 자료와 하나씩 대조했어요.</li>
 <li>내 상황(소득, 가입 기간, 가족 구성 등)에 따라 실제 결과는 다를 수 있어요. 중요한 결정은 해당 기관에 꼭 확인하세요.</li>
 <li>든든 생활계산기는 정부 기관과 관계없는 독립 사이트예요. <a href="/editorial/">편집 원칙 보기</a></li>
@@ -106,7 +215,7 @@ function fromM2(){var m=parseFloat(document.getElementById('m2').value);if(isNaN
 <a class="btn-out" href="/contact/">오류·변경 알리기</a></div>
 </div></main>
 <footer><div class="wrap">
-<div><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a><a href="/editorial/">편집 원칙</a></div>
+<div><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a><a href="/editorial/">편집 원칙</a><a href="/terms/">이용약관</a></div>
 <p>든든 생활계산기의 계산 결과는 참고용이에요. 연금·세금 등 중요한 결정은 해당 기관에 꼭 다시 확인해 주세요.</p>
 <p>© 2026 든든 생활계산기</p>
 </div></footer>
