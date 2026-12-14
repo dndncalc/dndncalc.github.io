@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 <!-- 애드센스 승인 후 여기에 광고 코드 넣기 -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"20% 할인 후 10% 추가 할인은 몇 % 할인인가요?","acceptedAnswer":{"@type":"Answer","text":"28% 할인이에요. 0.8 × 0.9 = 0.72라서 원래 가격의 72%를 내요."}},{"@type":"Question","name":"원가에서 몇 % 올랐는지는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"(바뀐 값 − 원래 값) ÷ 원래 값 × 100으로 계산해요. 이 계산기의 ②에 넣으면 바로 나와요."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"20% 할인 후 10% 추가 할인은 몇 % 할인인가요?","acceptedAnswer":{"@type":"Answer","text":"28% 할인이에요. 0.8 × 0.9 = 0.72라서 원래 가격의 72%를 내요."}},{"@type":"Question","name":"원가에서 몇 % 올랐는지는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"(바뀐 값 − 원래 값) ÷ 원래 값 × 100으로 계산해요. 이 계산기의 ②에 넣으면 바로 나와요."}},{"@type":"Question","name":"1+1 행사는 몇 % 할인인가요?","acceptedAnswer":{"@type":"Answer","text":"한 개 값에 두 개를 받으니 한 개당 값이 절반이 돼요. 행사 가격이 평소 한 개 가격과 같다면 50% 할인과 같아요. 2+1은 세 개를 두 개 값에 사니 약 33.3% 할인이에요."}},{"@type":"Question","name":"할인된 가격만 알 때 원래 가격은 어떻게 구하나요?","acceptedAnswer":{"@type":"Answer","text":"할인된 가격 ÷ (100 − 할인율) × 100으로 구해요. 30% 할인해서 27,300원이면 27,300 ÷ 70 × 100 = 39,000원이에요."}},{"@type":"Question","name":"카드 청구할인은 할인된 가격에서 또 빠지나요?","acceptedAnswer":{"@type":"Answer","text":"보통 쿠폰이나 매장 할인으로 결제한 금액에 카드 청구할인이 다시 붙어요. 결제할 때는 다 내고, 나중에 카드 청구서에서 빠지는 방식이 많아요. 한도와 전월 실적 조건은 카드마다 달라서 카드사 안내를 확인하세요."}},{"@type":"Question","name":"부가세 포함 가격에서 할인하면 부가세도 줄어드나요?","acceptedAnswer":{"@type":"Answer","text":"네, 같이 줄어요. 33,000원(부가세 3,000원 포함)을 10% 할인하면 29,700원이 되고, 그 안의 부가세는 29,700 ÷ 11 = 2,700원이에요."}},{"@type":"Question","name":"10% 올랐다가 10% 내리면 원래 가격이 되나요?","acceptedAnswer":{"@type":"Answer","text":"원래 가격보다 1% 낮아져요. 10만 원이 10% 올라 11만 원이 되고, 11만 원에서 10%를 내리면 9만 9천 원이에요. 퍼센트는 그때그때 기준 금액이 달라져서 그래요."}}]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -38,6 +38,10 @@
 <div class="row"><div><label for="c1">원래 가격 (원)</label><input id="c1" data-won type="number" inputmode="numeric" placeholder="예: 39000"></div><div><label for="c2">할인율 (%)</label><input id="c2" type="number" inputmode="decimal" placeholder="예: 30"></div></div>
 <button class="go" onclick="dc()">할인 가격 계산</button>
 <div class="result" id="r1" data-autoscroll></div>
+<figure id="dcFig" hidden style="margin:14px 0 0">
+<svg id="dcDraw" viewBox="0 0 320 76" width="100%" style="max-width:420px;display:block" role="img" aria-label="원래 가격 중 낸 돈과 할인 금액"></svg>
+<figcaption id="dcExplain" style="margin-top:6px"></figcaption>
+</figure>
 </div>
 <div class="card tool">
 <h3 style="margin-top:0">② 몇 퍼센트 싸졌나? (몇 퍼센트 올랐나?)</h3>
@@ -48,17 +52,24 @@
 <section class="answer" aria-label="먼저 보는 답">
 <p class="answer-k">먼저 보는 답</p>
 <ul>
-<li>①의 큰 글씨가 <b>할인된 뒤 내는 금액</b>이고, 아래에 깎인 금액이 나와요. 원래 가격 × (100 − 할인율) ÷ 100으로 계산해요.</li>
+<li>①의 큰 글씨가 <b>할인된 뒤 내는 금액</b>이고, 아래에 깎인 금액과 막대그림이 나와요. 원래 가격 × (100 − 할인율) ÷ 100으로 계산해요.</li>
 <li>②는 원래 값에서 바뀐 값까지 몇 % 줄었는지(늘었는지)를 소수 첫째 자리까지 보여 줘요.</li>
-<li>'20% 할인 뒤 10% 더'는 30%가 아니라 28% 할인이에요.</li>
+<li>'20% 할인 뒤 10% 더'는 28% 할인이에요. 두 숫자를 더한 30%보다 조금 적어요.</li>
 </ul>
-<p class="answer-date">자료 확인 2026-11-04</p>
+<p class="answer-date">자료 확인 2026-12-14</p>
 </section>
 
 <nav class="toc" aria-label="이 글의 차례">
 <p class="toc-k">이 글의 차례</p>
 <ol>
 <li><a href="#s1">할인 가격 쉽게 계산하는 법</a></li>
+<li><a href="#s2">생활 속 할인 예시 표</a></li>
+<li><a href="#s3">1+1, 2+1은 몇 % 할인일까</a></li>
+<li><a href="#s4">쿠폰·카드 청구할인이 겹칠 때</a></li>
+<li><a href="#s5">부가세 포함 가격과 할인</a></li>
+<li><a href="#s6">할인율 표시, 이런 건 한 번 의심해 보세요</a></li>
+<li><a href="#s7">자주 하는 실수와 주의할 점</a></li>
+<li><a href="#s8">함께 쓰면 좋은 계산기와 글</a></li>
 <li><a href="#check">한 번 더 확인하세요</a></li>
 <li><a href="#faq">자주 묻는 질문</a></li>
 <li><a href="#refs">참고한 공식 자료</a></li>
@@ -67,8 +78,10 @@
 
 <h2 id="s1">할인 가격 쉽게 계산하는 법</h2>
 <p>30% 할인이면 원래 가격의 70%를 내는 거예요. 그래서 <b>원래 가격 × (100 − 할인율) ÷ 100</b>으로 계산하면 돼요. 39,000원에서 30% 할인이면 39,000 × 0.7 = 27,300원이에요.</p>
+<p>거꾸로 할인된 가격만 알고 원래 가격이 궁금할 때도 있어요. 이때는 <b>할인된 가격 ÷ (100 − 할인율) × 100</b>으로 풀어요. 27,300원이 30% 할인한 값이라면 27,300 ÷ 70 × 100 = 39,000원이 나와요. 영수증에 할인 전 가격이 빠져 있을 때 쓰기 좋아요.</p>
 <h3>'20% 할인 후 추가 10%'는 30% 할인이 아니에요</h3>
 <p>두 번 할인은 먼저 깎인 가격에서 또 깎는 거라 실제로는 28% 할인이에요. 10만 원짜리라면 20% 할인으로 8만 원, 거기서 10% 더 깎으면 7만 2천 원이에요.</p>
+<p>계산기 ①로 두 번 할인을 확인하려면 두 번 나눠서 넣으면 돼요. 먼저 100000과 20을 넣어 80,000원을 얻고, 그 80,000원을 다시 원래 가격 칸에 넣은 뒤 10을 넣어요. 마지막 금액 72,000원을 ②에 '원래 값 100000, 바뀐 값 72000'으로 넣으면 모두 합쳐 28% 싸졌다고 나와요.</p>
 <script>
 function w(n){return Math.round(n).toLocaleString('ko-KR');}
 function dc(){var a=parseFloat(document.getElementById('c1').value),r=parseFloat(document.getElementById('c2').value);if(isNaN(a)||isNaN(r)){alert('가격과 할인율을 넣어 주세요');return;}
@@ -76,24 +89,113 @@ var s=a*r/100;var el=document.getElementById('r1');el.innerHTML='<div class="big
 function rate(){var a=parseFloat(document.getElementById('e1').value),b=parseFloat(document.getElementById('e2').value);if(isNaN(a)||isNaN(b)||a===0){alert('두 값을 넣어 주세요');return;}
 var p=(b-a)/a*100;var t=p<0?'싸졌어요(줄었어요)':'올랐어요(늘었어요)';var el=document.getElementById('r2');el.innerHTML='<div class="big">'+(Math.round(Math.abs(p)*10)/10)+'% '+t+'</div><p>차이는 '+w(Math.abs(b-a))+'이에요.</p>';el.classList.add('show');}
 </script>
+<script>
+(function(){
+var a1=document.getElementById('c1'),a2=document.getElementById('c2'),fig=document.getElementById('dcFig'),sv=document.getElementById('dcDraw'),ex=document.getElementById('dcExplain');
+function wn(n){return Math.round(n).toLocaleString('ko-KR');}
+function pc(n){return (Math.round(n*10)/10).toLocaleString('ko-KR');}
+function draw(){var a=parseFloat(a1.value),r=parseFloat(a2.value);if(isNaN(a)||isNaN(r)||a<=0){fig.hidden=true;return;}
+fig.hidden=false;if(r<0||r>100){sv.innerHTML='';sv.setAttribute('aria-label','할인율이 0~100 밖이라 그림을 그리지 않았어요');ex.textContent='할인율은 0부터 100 사이 숫자로 넣어 주세요. 지금 넣은 '+r+'%로는 그림을 그릴 수 없어요.';return;}
+var s=a*r/100,p=a-s,W=320,pw=Math.round(W*(100-r)/100);
+sv.innerHTML='<rect x="0" y="4" width="'+pw+'" height="26" fill="#2f6fd6"></rect><rect x="'+pw+'" y="4" width="'+(W-pw)+'" height="26" fill="#f2a33a"></rect>'+
+'<rect x="0" y="40" width="12" height="12" fill="#2f6fd6"></rect><text x="18" y="51" font-size="14" fill="#222">낸 돈 '+wn(p)+'원 ('+pc(100-r)+'%)</text>'+
+'<rect x="0" y="58" width="12" height="12" fill="#f2a33a"></rect><text x="18" y="69" font-size="14" fill="#222">할인 '+wn(s)+'원 ('+pc(r)+'%)</text>';
+sv.setAttribute('aria-label','원래 가격 '+wn(a)+'원 중 낸 돈 '+wn(p)+'원, 할인 금액 '+wn(s)+'원');
+ex.textContent='원래 가격 '+wn(a)+'원에서 '+wn(s)+'원이 빠지고 '+wn(p)+'원을 내요. 원래 가격의 '+pc(100-r)+'%를 내는 셈이에요.';}
+a1.closest('.card').querySelector('button.go').addEventListener('click',draw);
+})();
+</script>
+
+<h2 id="s2">생활 속 할인 예시 표</h2>
+<p>시장과 마트, 인터넷 쇼핑에서 자주 만나는 경우를 골라 계산해 봤어요. 금액은 계산 예시예요. 실제 가격과 조건은 매장 안내를 보세요.</p>
+<table>
+<tr><th>상황</th><th>계산</th><th>내는 돈</th><th>실제 할인율</th></tr>
+<tr><td>겨울 외투 59,000원, 40% 세일</td><td>59,000 × 0.6</td><td>35,400원</td><td>40%</td></tr>
+<tr><td>화장지 19,900원, 15% 할인</td><td>19,900 × 0.85 = 16,915</td><td>약 16,915원</td><td>15%</td></tr>
+<tr><td>마트 1+1, 한 개 4,980원</td><td>4,980 ÷ 2개</td><td>한 개당 2,490원</td><td>50%(평소 가격이 4,980원일 때)</td></tr>
+<tr><td>20% 할인 뒤 10% 추가 할인, 10만 원</td><td>100,000 × 0.8 × 0.9</td><td>72,000원</td><td>28%</td></tr>
+<tr><td>30% 할인 뒤 10% 추가 할인, 10만 원</td><td>100,000 × 0.7 × 0.9</td><td>63,000원</td><td>37%</td></tr>
+<tr><td>5만 원 신발, 20% 쿠폰 + 카드 청구할인 10%</td><td>50,000 × 0.8 = 40,000 → 40,000 × 0.9</td><td>36,000원(청구서 기준)</td><td>28%</td></tr>
+<tr><td>부가세 포함 33,000원, 10% 할인</td><td>33,000 × 0.9</td><td>29,700원(부가세 2,700원 포함)</td><td>10%</td></tr>
+</table>
+<p>표를 보면 할인이 두 번 겹칠 때 숫자가 생각보다 덜 내려가요. 그리고 1+1은 두 개를 다 쓸 때만 이득이에요. 한 개만 필요하다면 그냥 한 개를 사는 편과 비교해 보세요.</p>
+
+<h2 id="s3">1+1, 2+1은 몇 % 할인일까</h2>
+<p>1+1은 한 개 값을 내고 두 개를 받는 행사예요. 한 개당 값이 절반이 되니, 행사 가격이 평소 한 개 가격과 같다면 50% 할인과 같아요. 2+1은 두 개 값으로 세 개를 받아요. 한 개당 값이 3분의 2가 되니 약 33.3% 할인이에요.</p>
+<p>여기서 꼭 볼 것이 <b>평소 가격</b>이에요. 행사 직전에 값을 올렸다가 1+1을 하면 할인 폭이 줄어들어요. 공정거래위원회 고시는 할인율을 매길 때 쓰는 '종전거래가격'을 보통 최근 20일 정도 실제로 팔던 가격으로, 그 사이 값이 바뀌었으면 가장 낮았던 가격으로 봐요. 대법원도 2022년 판결에서 1+1 판매가격이 종전거래가격의 두 배와 같거나 더 높으면 소비자가 얻는 이득이 없어 거짓·과장 광고로 볼 여지가 크다고 했어요.</p>
+<p>집에서 확인하는 방법은 간단해요. 지난번 영수증이나 장바구니 기록에서 한 개 가격을 찾고, 행사 가격을 개수로 나눠 한 개당 값을 비교해요. 계산기 ②에 '원래 값 = 평소 한 개 가격, 바뀐 값 = 행사 때 한 개당 값'을 넣으면 실제로 몇 % 싸졌는지 나와요.</p>
+
+<h2 id="s4">쿠폰·카드 청구할인이 겹칠 때</h2>
+<p>인터넷 쇼핑에서는 상품 할인, 쿠폰, 카드 할인이 한꺼번에 붙는 일이 많아요. 이럴 때는 붙는 순서대로 하나씩 곱해요. 5만 원 신발에 20% 쿠폰을 쓰면 4만 원이고, 카드 청구할인 10%는 이 4만 원에 붙어 4천 원이 빠져요. 최종 부담은 36,000원, 처음 가격보다 28% 싼 값이에요.</p>
+<ol>
+<li>상품 가격에 매장·상품 할인을 먼저 적용해요.</li>
+<li>쿠폰이 정률(%)이면 1번 금액에 곱하고, 정액(예: 3천 원)이면 1번 금액에서 빼요.</li>
+<li>카드 청구할인은 결제한 금액에 붙어요. 결제할 때는 다 내고, 다음 달 청구서에서 빠지는 방식이 많아요.</li>
+<li>카드사마다 한 달 한도와 전월 실적 조건이 있어요. 한도를 넘는 금액에는 할인이 붙지 않아요.</li>
+</ol>
+<p>공정거래위원회와 한국소비자원은 2026년 5월 온라인 쇼핑몰 4곳에 정가를 꼭 안내하고, 누구나 받는 일반 할인가와 조건을 채워야 받는 최대 할인가를 나눠 표시하라고 권고했어요. 화면에 크게 뜬 '최대 할인가'가 내게도 해당하는지 조건을 먼저 읽어 보세요.</p>
+
+<h2 id="s5">부가세 포함 가격과 할인</h2>
+<p>가게 진열대 가격은 대부분 부가가치세(부가세)가 들어간 값이에요. 일반과세자의 부가세 세율은 10%라서, 부가세 포함 가격을 1.1로 나누면 세금 전 금액(공급가액)이 나와요. 33,000원이면 공급가액 30,000원, 부가세 3,000원이에요.</p>
+<p>할인을 받으면 부가세도 같은 비율로 줄어요. 33,000원을 10% 할인하면 29,700원이고, 이 안에 든 부가세는 29,700 ÷ 11 = 2,700원이에요. 거래처에서 '부가세 별도'라고 적힌 견적을 받았다면 할인된 금액에 10%를 더해야 실제로 내는 돈이 나와요. 사업자라면 <a href="/vat/">부가세 계산기</a>로 공급가액과 세액을 나눠 볼 수 있어요.</p>
+
+<h2 id="s6">할인율 표시, 이런 건 한 번 의심해 보세요</h2>
+<p>공정거래위원회의 「부당한 표시·광고행위의 유형 및 기준 지정고시」는 할인율을 부풀리는 몇 가지 경우를 부당한 광고로 보고 있어요. 장 볼 때 아래 같은 표시를 보면 한 번 더 따져 보세요.</p>
+<ul>
+<li>행사 직전에 정가를 올려 놓고 '50% 할인'처럼 크게 적은 경우</li>
+<li>20일 넘게 실제로 판 적이 없는 높은 가격을 할인 전 가격으로 적은 경우</li>
+<li>몇 개 상품만 할인하면서 매장 전체를 할인하는 것처럼 보이게 한 경우</li>
+<li>'최대 70%'처럼 일부 상품의 할인율을 전체인 것처럼 크게 쓴 경우</li>
+</ul>
+<p>공정위 보도자료(2016년)에는 169,000원에서 50% 할인해 69,000원에 판다고 광고했지만 실제 이전 가격은 79,000원이라 할인율이 13%였던 청소기 사례가 나와요. 계산기 ②에 79000과 69000을 넣으면 12.7%로 나와요. 이렇게 진짜 할인율을 직접 확인해 볼 수 있어요. 할인 표시가 이상하면 1372소비자상담센터에 물어볼 수 있어요.</p>
+
+<h2 id="s7">자주 하는 실수와 주의할 점</h2>
+<ul>
+<li><b>할인율을 더하기</b>: 20% 뒤 10%를 30%로 계산하면 실제보다 2천 원(10만 원 기준)을 덜 낼 거라 착각해요. 할인은 곱해서 계산해요.</li>
+<li><b>오른 비율과 내린 비율을 같은 크기로 보기</b>: 10% 올랐다가 10% 내리면 10만 원이 9만 9천 원이 돼요. 기준 금액이 바뀌기 때문이에요.</li>
+<li><b>할인 금액과 내는 돈 헷갈리기</b>: 30% 할인에서 30%는 빠지는 몫이에요. 내는 돈은 남은 70%예요.</li>
+<li><b>1+1을 무조건 이득으로 보기</b>: 평소 한 개 가격을 모르면 할인율을 알 수 없어요. 유통기한이 짧은 식품은 두 번째를 다 못 먹으면 손해예요.</li>
+<li><b>배송비 빼먹기</b>: 인터넷 할인가가 싸 보여도 배송비 3,000원을 더하면 동네 가게보다 비쌀 수 있어요. 비교할 때는 배송비까지 더한 금액으로 봐요.</li>
+<li><b>원 단위 반올림</b>: 이 계산기는 원 단위에서 반올림해요. 실제 계산대는 10원 단위로 깎거나 올리는 곳도 있어 몇 원 차이가 날 수 있어요.</li>
+</ul>
+
+<h2 id="s8">함께 쓰면 좋은 계산기와 글</h2>
+<ul>
+<li><a href="/vat/">부가세 계산기</a>: 부가세 포함 가격을 공급가액과 세액으로 나눠 볼 때</li>
+<li><a href="/interest/">예금·적금 이자 계산기</a>: 아낀 돈을 넣어 두면 이자가 얼마인지 볼 때</li>
+<li><a href="/loan/">대출 이자 계산기</a>: 할부·대출로 살 때 이자까지 더한 값을 볼 때</li>
+<li><a href="/salary/">연봉 실수령액 계산기</a>: 한 달에 쓸 수 있는 돈부터 확인할 때</li>
+<li><a href="/brokerage-fee/">부동산 중개수수료 계산기</a>: 수수료율(%)을 금액으로 바꿔 볼 때</li>
+<li><a href="/guide/culture-nuri/">문화누리카드 안내</a>: 정부가 주는 생활 바우처로 장보기·문화비를 아낄 때</li>
+</ul>
+
 <h2 id="check">한 번 더 확인하세요</h2>
 <div class="checklist" data-check>
 <p class="check-help">눌러서 하나씩 체크해 보세요. 체크한 내용은 어디에도 저장되지 않고, 화면을 닫으면 지워져요.</p>
 <label class="ck"><input type="checkbox"><span>할인율 칸에 % 기호 없이 숫자만 넣었나요?</span></label>
 <label class="ck"><input type="checkbox"><span>두 번 할인은 할인율을 더하지 말고, 먼저 깎인 가격에서 다시 계산했나요?</span></label>
+<label class="ck"><input type="checkbox"><span>1+1·2+1은 평소 한 개 가격과 한 개당 행사 가격을 비교했나요?</span></label>
+<label class="ck"><input type="checkbox"><span>카드 청구할인의 한도와 전월 실적 조건을 확인했나요?</span></label>
 <label class="ck"><input type="checkbox"><span>결과 금액은 원 단위로 반올림한 값이에요.</span></label>
 <p class="check-count" aria-live="polite"></p>
 </div>
 
-<h2 id="faq">자주 묻는 질문</h2><dl class="faq"><dt>20% 할인 후 10% 추가 할인은 몇 % 할인인가요?</dt><dd>28% 할인이에요. 0.8 × 0.9 = 0.72라서 원래 가격의 72%를 내요.</dd><dt>원가에서 몇 % 올랐는지는 어떻게 계산하나요?</dt><dd>(바뀐 값 − 원래 값) ÷ 원래 값 × 100으로 계산해요. 이 계산기의 ②에 넣으면 바로 나와요.</dd></dl>
+<h2 id="faq">자주 묻는 질문</h2><dl class="faq"><dt>20% 할인 후 10% 추가 할인은 몇 % 할인인가요?</dt><dd>28% 할인이에요. 0.8 × 0.9 = 0.72라서 원래 가격의 72%를 내요.</dd><dt>원가에서 몇 % 올랐는지는 어떻게 계산하나요?</dt><dd>(바뀐 값 − 원래 값) ÷ 원래 값 × 100으로 계산해요. 이 계산기의 ②에 넣으면 바로 나와요.</dd><dt>1+1 행사는 몇 % 할인인가요?</dt><dd>한 개 값에 두 개를 받으니 한 개당 값이 절반이 돼요. 행사 가격이 평소 한 개 가격과 같다면 50% 할인과 같아요. 2+1은 세 개를 두 개 값에 사니 약 33.3% 할인이에요.</dd><dt>할인된 가격만 알 때 원래 가격은 어떻게 구하나요?</dt><dd>할인된 가격 ÷ (100 − 할인율) × 100으로 구해요. 30% 할인해서 27,300원이면 27,300 ÷ 70 × 100 = 39,000원이에요.</dd><dt>카드 청구할인은 할인된 가격에서 또 빠지나요?</dt><dd>보통 쿠폰이나 매장 할인으로 결제한 금액에 카드 청구할인이 다시 붙어요. 결제할 때는 다 내고, 나중에 카드 청구서에서 빠지는 방식이 많아요. 한도와 전월 실적 조건은 카드마다 달라서 카드사 안내를 확인하세요.</dd><dt>부가세 포함 가격에서 할인하면 부가세도 줄어드나요?</dt><dd>네, 같이 줄어요. 33,000원(부가세 3,000원 포함)을 10% 할인하면 29,700원이 되고, 그 안의 부가세는 29,700 ÷ 11 = 2,700원이에요.</dd><dt>10% 올랐다가 10% 내리면 원래 가격이 되나요?</dt><dd>원래 가격보다 1% 낮아져요. 10만 원이 10% 올라 11만 원이 되고, 11만 원에서 10%를 내리면 9만 9천 원이에요. 퍼센트는 그때그때 기준 금액이 달라져서 그래요.</dd></dl>
 <h2 id="refs">참고한 공식 자료</h2>
-<p class="src">이 계산기는 산수 계산이라 따로 참고한 기관 자료가 없어요.</p>
+<ol class="refs">
+<li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7696&amp;mi=2275" target="_blank" rel="noopener">국세청 「세율」 (일반과세자 부가가치세 세율 10%)</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000030273&amp;chrClsCd=010202&amp;lsId=34717" target="_blank" rel="noopener">공정거래위원회 「부당한 표시·광고행위의 유형 및 기준 지정고시」 (종전거래가격은 최근 20일 정도 판매가 중 최저가, 할인판매 표시 기준), 국가법령정보센터</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://www.ftc.go.kr/www/selectExmplView.do?dscsnExmplSn=887&amp;key=330&amp;pageIndex=1&amp;pageUnit=10&amp;searchCnd=all" target="_blank" rel="noopener">공정거래위원회 주요상담사례 「'1+1' '2+1' 행사 시 할인율 표시」</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=220843" target="_blank" rel="noopener">대법원 2022. 4. 28. 선고 2019두36001 판결 (대형마트 1+1 광고), 국가법령정보센터</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=3&amp;key=12&amp;nttSn=47494&amp;searchCtgry=01%2C02" target="_blank" rel="noopener">공정거래위원회·한국소비자원 보도자료 「온라인 쇼핑몰 가격할인 표시 개선해 정가·할인율 부풀리기 막는다」 (2026-05-19)</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://www.ftc.go.kr/www//selectBbsNttView.do?bordCd=3&amp;key=12&amp;nttSn=40065&amp;pageIndex=8&amp;pageUnit=10&amp;rltnNttSn=43412&amp;searchCnd=all&amp;searchCtgry=01%2C02&amp;searchViolt=0609" target="_blank" rel="noopener">공정거래위원회 보도자료 (2016-11-08, 대형마트 할인 광고 사례: 청소기 실제 할인율 13%)</a> <small>(2026-12-14 확인)</small></li>
+</ol>
 
 <div class="edit-info">
 <p class="edit-k">작성·수정 안내</p>
 <ul>
-<li>처음 쓴 날 2026-11-04 · 마지막 수정 2026-11-12 (읽기 쉽게 먼저 보는 답·차례·체크리스트를 더함, 본문 내용과 숫자는 그대로)</li>
-<li>자료 확인 2026-11-04: 위 공식 자료를 보고 숫자와 기준을 확인했어요.</li>
+<li>처음 쓴 날 2026-11-04 · 마지막 수정 2026-12-14 (본문 보강: 생활 속 할인 예시 표, 1+1·2+1 계산, 쿠폰·카드 청구할인, 부가세 포함 가격, 할인율 표시 기준, 자주 하는 실수, 함께 쓰면 좋은 계산기, 질문 5개 추가, 할인 막대그림, 공식 자료 6건)</li>
+<li>자료 확인 2026-12-14: 위 공식 자료를 보고 숫자와 기준을 확인했어요.</li>
 <li>공식 자료를 참고해 쉬운 말로 직접 다시 정리했어요. 글을 쓰고 다듬을 때 AI 작성 보조 도구를 사용했고, 숫자와 기준은 공식 자료와 하나씩 대조했어요.</li>
 <li>내 상황(소득, 가입 기간, 가족 구성 등)에 따라 실제 결과는 다를 수 있어요. 중요한 결정은 해당 기관에 꼭 확인하세요.</li>
 <li>든든 생활계산기는 정부 기관과 관계없는 독립 사이트예요. <a href="/editorial/">편집 원칙 보기</a></li>
@@ -104,7 +206,7 @@ var p=(b-a)/a*100;var t=p<0?'싸졌어요(줄었어요)':'올랐어요(늘었어
 <a class="btn-out" href="/contact/">오류·변경 알리기</a></div>
 </div></main>
 <footer><div class="wrap">
-<div><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a><a href="/editorial/">편집 원칙</a></div>
+<div><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a><a href="/editorial/">편집 원칙</a><a href="/terms/">이용약관</a></div>
 <p>든든 생활계산기의 계산 결과는 참고용이에요. 연금·세금 등 중요한 결정은 해당 기관에 꼭 다시 확인해 주세요.</p>
 <p>© 2026 든든 생활계산기</p>
 </div></footer>
