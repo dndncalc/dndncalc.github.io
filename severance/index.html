@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 <!-- 애드센스 승인 후 여기에 광고 코드 넣기 -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"1년을 못 채우고 그만두면 퇴직금이 없나요?","acceptedAnswer":{"@type":"Answer","text":"법으로 정한 퇴직금은 1년 이상 계속 일한 경우에 받아요. 1년이 안 되면 법정 퇴직금 대상이 아니지만, 회사 규정에 따로 정해 두었다면 받을 수 있으니 회사에 확인해 보세요."}},{"@type":"Question","name":"퇴직일은 마지막으로 일한 날인가요?","acceptedAnswer":{"@type":"Answer","text":"보통 마지막으로 일한 날의 다음 날을 퇴직일로 봐요. 예를 들어 11월 24일까지 일했다면 퇴직일은 11월 25일이고, 평균임금은 그 전날인 11월 24일부터 거꾸로 3개월을 계산해요."}},{"@type":"Question","name":"퇴직금은 언제까지 받아야 하나요?","acceptedAnswer":{"@type":"Answer","text":"회사는 퇴직한 날부터 14일 안에 퇴직금을 줘야 해요. 특별한 사정이 있으면 서로 합의해서 날짜를 미룰 수 있어요."}},{"@type":"Question","name":"계산기 결과와 실제 퇴직금이 다를 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 연차수당, 수습 기간, 휴직 기간, 회사 규정 등에 따라 달라질 수 있어요. 이 계산기는 법에 정한 기본 공식으로 계산한 참고 금액이에요."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"1년을 못 채우고 그만두면 퇴직금이 없나요?","acceptedAnswer":{"@type":"Answer","text":"법으로 정한 퇴직금은 1년 이상 계속 일한 경우에 받아요. 1년이 안 되면 법정 퇴직금 대상이 아니지만, 회사 규정에 따로 정해 두었다면 받을 수 있으니 회사에 확인해 보세요."}},{"@type":"Question","name":"퇴직일은 마지막으로 일한 날인가요?","acceptedAnswer":{"@type":"Answer","text":"보통 마지막으로 일한 날의 다음 날을 퇴직일로 봐요. 예를 들어 11월 24일까지 일했다면 퇴직일은 11월 25일이고, 평균임금은 그 전날인 11월 24일부터 거꾸로 3개월을 계산해요."}},{"@type":"Question","name":"퇴직금은 언제까지 받아야 하나요?","acceptedAnswer":{"@type":"Answer","text":"회사는 퇴직한 날부터 14일 안에 퇴직금을 줘야 해요. 특별한 사정이 있으면 서로 합의해서 날짜를 미룰 수 있어요."}},{"@type":"Question","name":"계산기 결과와 실제 퇴직금이 다를 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 연차수당, 수습 기간, 휴직 기간, 회사 규정 등에 따라 달라질 수 있어요. 이 계산기는 법에 정한 기본 공식으로 계산한 참고 금액이에요."}},{"@type":"Question","name":"연차수당도 퇴직금 계산에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"퇴직 전년도에 생긴 연차를 못 쓰고 돈으로 받은 수당은 그 금액의 3/12을 평균임금 계산에 넣어요. 퇴직하면서 처음 받게 되는 연차수당은 넣지 않아요."}},{"@type":"Question","name":"퇴직금에도 세금이 붙나요?","acceptedAnswer":{"@type":"Answer","text":"네. 퇴직소득세가 따로 붙어요. 이 계산기는 세금을 떼기 전 금액이라, 세금은 국세청 홈택스의 퇴직소득 세액계산 프로그램으로 확인하세요."}},{"@type":"Question","name":"주 15시간 미만 아르바이트도 퇴직금을 받나요?","acceptedAnswer":{"@type":"Answer","text":"4주를 평균해 일주일에 일하기로 정한 시간이 15시간 미만이면 법정 퇴직금 대상이 아니에요. 15시간 이상이고 1년 이상 일했다면 아르바이트도 받아요."}},{"@type":"Question","name":"퇴직금을 꼭 IRP 계좌로 받아야 하나요?","acceptedAnswer":{"@type":"Answer","text":"원칙은 내가 정한 개인형퇴직연금(IRP) 계좌로 받는 거예요. 55세 이후에 퇴직하거나 금액이 고용노동부 고시 금액 이하인 경우 등은 예외예요."}}]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -44,6 +44,10 @@
 </div>
 <button class="go" onclick="calc()">계산하기</button>
 <div class="result" id="res" data-autoscroll></div>
+<figure id="sfigw" style="margin:16px 0 0" hidden>
+<svg id="sfig" viewBox="0 0 320 176" width="100%" role="img" aria-label="" style="display:block;max-width:560px"></svg>
+<figcaption id="sfigc" class="src" style="margin-top:8px"></figcaption>
+</figure>
 </div>
 <p class="src">월급은 기본급에 매달 받는 각종 수당을 더한, 세금과 4대 보험을 떼기 전 금액으로 넣어 주세요.</p>
 
@@ -53,9 +57,10 @@
 <li>결과의 큰 글씨는 <b>세금 떼기 전 예상 퇴직금</b>이에요. 1일 평균임금 × 30일 × (재직일수 ÷ 365)로 계산해요.</li>
 <li>아래 표에서 재직일수, 평균임금 기간(보통 89~92일), 3개월 임금 총액을 확인할 수 있어요.</li>
 <li>1년 이상, 4주 평균 일주일에 15시간 이상 일했다면 받을 수 있고, 회사는 퇴직한 날부터 14일 안에 줘야 해요.</li>
+<li>결과 아래 막대그림은 1년치(30일분 평균임금)가 해마다 쌓이는 모습이에요. 퇴직소득세는 따로 계산해야 해요.</li>
 </ul>
 <div class="btns"><a class="btn-out" href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부 누리집 ↗</a><a class="btn-out" href="https://1350.moel.go.kr/" target="_blank" rel="noopener">고용노동부 고객상담센터(1350) ↗</a></div>
-<p class="answer-date">자료 확인 2026-11-05 · 정부 기관 누리집은 새 창으로 열려요</p>
+<p class="answer-date">자료 확인 2026-12-14 · 정부 기관 누리집은 새 창으로 열려요</p>
 </section>
 
 <nav class="toc" aria-label="이 글의 차례">
@@ -64,6 +69,13 @@
 <li><a href="#s1">퇴직금은 이렇게 계산해요</a></li>
 <li><a href="#s2">예시로 직접 계산해 볼게요</a></li>
 <li><a href="#s3">퇴직금을 받을 수 있는 조건</a></li>
+<li><a href="#s4">근속 연수별 퇴직금 예시</a></li>
+<li><a href="#s5">평균임금에 넣는 돈과 빼는 돈</a></li>
+<li><a href="#s6">퇴직연금(DB형·DC형)이면 이렇게 달라요</a></li>
+<li><a href="#s7">퇴직금 중간정산은 정해진 사유가 있을 때만 돼요</a></li>
+<li><a href="#s8">퇴직금 받을 때 꼭 볼 것</a></li>
+<li><a href="#s9">자주 하는 실수와 주의할 점</a></li>
+<li><a href="#s10">함께 쓰면 좋은 계산기와 글</a></li>
 <li><a href="#check">한 번 더 확인하세요</a></li>
 <li><a href="#faq">자주 묻는 질문</a></li>
 <li><a href="#refs">참고한 공식 자료</a></li>
@@ -124,6 +136,108 @@ if(r.days<365)h+='<p><b>재직 기간이 1년이 안 돼요.</b> 법으로 정�
 h+='<p class="src">퇴직소득세를 떼기 전 금액이에요. 평균임금이 통상임금보다 적으면 통상임금으로 다시 계산해야 해요.</p>';}}
 el.innerHTML=h;el.classList.add('show');}
 </script>
+<script>
+(function(){
+function hide(){document.getElementById('sfigw').hidden=true;}
+function N(n){return n.toLocaleString('ko-KR');}
+function draw(){var s1=document.getElementById('d1').value,s2=document.getElementById('d2').value;var w3=parseFloat(document.getElementById('w3').value);var bo=parseFloat(document.getElementById('bo').value)||0;
+if(!s1||!s2||!(w3>0))return hide();var r=sev(s1,s2,w3,bo);if(!(r.days>0))return hide();
+var per=r.avg*30,yrs=r.days/365,full=Math.floor(yrs),B=[],k;
+if(full>=1){var stp=Math.ceil(full/10);for(k=stp;k<=full;k+=stp){if(k*365!==r.days)B.push({l:k+'년',v:per*k});}}
+else B.push({l:'1년 채우면',v:per,g:1});
+B.push({l:'지금',v:r.pay,c:1});
+var mx=0;B.forEach(function(b){if(b.v>mx)mx=b.v;});var W=320,top=44,bot=150,n=B.length,sl=W/n,bw=Math.min(34,sl*0.62),h='';
+h+='<text x="0" y="13" font-size="12" fill="#3b352d">1년마다 30일분 평균임금 '+won(per)+'</text>';
+h+='<text x="0" y="31" font-size="12" font-weight="700" fill="#3b352d">재직 '+N(r.days)+'일 → 예상 퇴직금 '+won(r.pay)+'</text>';
+h+='<line x1="0" y1="'+bot+'" x2="320" y2="'+bot+'" stroke="#c9c1b3" stroke-width="1"></line>';
+B.forEach(function(b,i){var bh=Math.max(2,(b.v/mx)*(bot-top)),x=i*sl+(sl-bw)/2,col=b.c?'#d99a1e':(b.g?'#ffffff':'#8fb0cf');
+h+='<rect x="'+x.toFixed(1)+'" y="'+(bot-bh).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="3" fill="'+col+'"'+(b.g?' stroke="#8fb0cf" stroke-dasharray="4 3"':'')+'></rect>';
+h+='<text x="'+(i*sl+sl/2).toFixed(1)+'" y="'+(bot+16)+'" font-size="11" fill="#3b352d" text-anchor="middle"'+(b.c?' font-weight="700"':'')+'>'+b.l+'</text>';});
+var svg=document.getElementById('sfig');svg.setAttribute('viewBox','0 0 320 172');svg.innerHTML=h;
+var cap='1일 평균임금 '+won(r.avg)+' × 30일 = '+won(per)+'이 1년치 퇴직금이에요. ';
+if(r.days<365)cap+='재직 '+N(r.days)+'일은 1년이 안 돼 법정 퇴직금 대상이 아니에요. 점선 막대는 1년을 채웠을 때 금액이에요.';
+else cap+='재직 '+N(r.days)+'일(약 '+(Math.round(yrs*10)/10)+'년)이라 '+won(per)+' × '+N(r.days)+' ÷ 365 = '+won(r.pay)+'이에요. 막대는 1년치가 해마다 쌓이는 모습이에요.';
+svg.setAttribute('aria-label',B.map(function(b){return b.l+' '+won(b.v);}).join(', ')+'. '+cap);
+document.getElementById('sfigc').textContent=cap;document.getElementById('sfigw').hidden=false;}
+var _calc=calc;calc=function(){_calc();try{draw();}catch(e){hide();}};
+})();
+</script>
+
+<h2 id="s4">근속 연수별 퇴직금 예시</h2>
+<p>상여금 없이 월급만 받는 분으로 가정했어요. 퇴직 전 3개월은 92일, 재직일수는 1년을 365일로 딱 맞춘 값이에요. 모두 세금을 떼기 전 금액이에요.</p>
+<table>
+<tr><th>근속</th><th>월급 250만 원</th><th>월급 300만 원</th><th>월급 400만 원</th></tr>
+<tr><td>1년</td><td>2,445,652원</td><td>2,934,783원</td><td>3,913,043원</td></tr>
+<tr><td>3년</td><td>7,336,957원</td><td>8,804,348원</td><td>11,739,130원</td></tr>
+<tr><td>5년</td><td>12,228,261원</td><td>14,673,913원</td><td>19,565,217원</td></tr>
+<tr><td>10년</td><td>24,456,522원</td><td>29,347,826원</td><td>39,130,435원</td></tr>
+</table>
+<p>1일 평균임금은 각각 약 81,522원, 97,826원, 130,435원이에요. 월급 300만 원이면 1년에 약 293만 원씩 쌓여요. 한 달 월급보다 조금 적은 건 3개월 날짜 수를 92일로 잡아 하루치가 작아졌기 때문이에요.</p>
+<p>3개월 날짜 수는 퇴직일에 따라 89~92일로 달라요. 계산기에 실제 날짜를 넣으면 알아서 반영해요.</p>
+
+<h2 id="s5">평균임금에 넣는 돈과 빼는 돈</h2>
+<table>
+<tr><th>항목</th><th>넣는 방법</th></tr>
+<tr><td>기본급과 매달 받는 수당</td><td>퇴직 전 3개월 동안 받은 금액 그대로</td></tr>
+<tr><td>정기 상여금</td><td>퇴직 전 12개월 동안 받은 전액 × 3/12</td></tr>
+<tr><td>연차수당 (퇴직 전년도에 생긴 연차를 못 쓰고 받은 돈)</td><td>그 수당 × 3/12</td></tr>
+<tr><td>퇴직하면서 처음 생기는 연차수당</td><td>넣지 않아요 (퇴직일 전에 받은 임금이 아니라서)</td></tr>
+<tr><td>출산전후휴가·육아휴직 기간</td><td>그 기간의 날짜와 그때 받은 돈을 모두 3개월 계산에서 빼요</td></tr>
+</table>
+<p>고용노동부 퇴직금 계산 안내에 실린 예를 옮겨 볼게요. 3개월 임금 총액이 708만 원, 1년 상여금이 400만 원, 연차수당이 30만 원(하루 6만 원 × 5일)인 경우예요. 상여금 100만 원과 연차수당 7만 5천 원을 더해 815만 5천 원을 92일로 나누면, 1일 평균임금은 약 88,641원이에요.</p>
+<p>이 계산기에는 연차수당 칸이 없어요. 넣어야 할 연차수당은 상여금 칸에 더해 넣으면 3/12이 똑같이 반영돼요.</p>
+<p>이렇게 구한 평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 써요(근로기준법 제2조 제2항).</p>
+
+<h2 id="s6">퇴직연금(DB형·DC형)이면 이렇게 달라요</h2>
+<p>회사가 퇴직연금에 들어 있으면 돈이 쌓이고 나오는 길이 달라요. 어떤 형인지 회사에 먼저 물어보세요.</p>
+<table>
+<tr><th>구분</th><th>확정급여형 (DB)</th><th>확정기여형 (DC)</th></tr>
+<tr><td>미리 정해진 것</td><td>받을 금액의 수준</td><td>회사가 낼 돈의 수준</td></tr>
+<tr><td>법에서 정한 최소 기준</td><td>1년에 30일분 평균임금 이상</td><td>회사가 1년에 한 번 이상, 연간 임금총액의 1/12 이상을 내 계좌에 넣어요</td></tr>
+<tr><td>받는 금액</td><td>정해진 기준대로</td><td>넣은 돈에 운용 결과가 더해지거나 빠져요</td></tr>
+<tr><td>이 계산기로 보기</td><td>최소 금액을 가늠할 수 있어요</td><td>맞지 않아요. 계좌 적립금을 보세요</td></tr>
+</table>
+
+<h2 id="s7">퇴직금 중간정산은 정해진 사유가 있을 때만 돼요</h2>
+<p>일하는 중에 퇴직금을 미리 받는 중간정산은 법에서 정한 사유가 있고, 근로자가 요구할 때만 회사가 해 줄 수 있어요.</p>
+<ul>
+<li>집이 없는 사람이 본인 이름으로 집을 살 때</li>
+<li>집이 없는 사람이 살 집의 전세금이나 보증금을 낼 때 (한 회사에서 1번만)</li>
+<li>본인·배우자·부양가족이 6개월 이상 요양해야 해서, 의료비가 1년 임금총액의 12.5%를 넘을 때</li>
+<li>신청일 전 5년 안에 파산선고나 개인회생절차 개시 결정을 받았을 때</li>
+<li>정년을 늘리거나 보장하면서 임금을 줄이는 제도(임금피크제)를 시행할 때</li>
+<li>회사와 합의해 하루 1시간 또는 일주일에 5시간 이상 근로시간을 줄이고, 그대로 3개월 이상 일하기로 했을 때</li>
+<li>재난 피해 등 그 밖에 법령에서 정한 경우</li>
+</ul>
+<p>사유가 있어도 회사가 꼭 들어줘야 하는 건 아니에요. 중간정산을 받으면 그 뒤 퇴직금을 셀 때 근속 기간은 정산한 때부터 새로 세요.</p>
+
+<h2 id="s8">퇴직금 받을 때 꼭 볼 것</h2>
+<ol>
+<li><b>14일 안에 들어왔는지</b>: 퇴직한 날부터 14일 안에 줘야 해요. 서로 합의하면 날짜를 미룰 수 있어요. 못 받았다면 고용노동부 고객상담센터(국번 없이 1350)에 먼저 물어보세요.</li>
+<li><b>어느 계좌로 들어오는지</b>: 퇴직금은 내가 정한 개인형퇴직연금(IRP) 계좌로 옮겨 주는 게 원칙이에요. 계좌를 정하지 않으면 내 이름의 IRP 계좌로 옮겨요. 55세 이후에 퇴직하거나, 금액이 고용노동부 고시 금액 이하이거나, 사망한 경우 등은 예외예요.</li>
+<li><b>세금은 따로</b>: 이 계산기 결과는 세금을 떼기 전 금액이에요. 퇴직소득세는 근속 연수와 금액에 따라 달라요. 국세청 홈택스에서 '퇴직소득 세액계산 프로그램'을 검색해 계산해 보세요.</li>
+<li><b>받을 권리는 3년</b>: 퇴직금을 받을 권리는 3년 동안 쓰지 않으면 사라져요.</li>
+</ol>
+
+<h2 id="s9">자주 하는 실수와 주의할 점</h2>
+<ul>
+<li>퇴직일 칸에 마지막 근무일을 넣는 실수가 잦아요. 마지막 근무일 다음 날을 넣어야 재직일수와 3개월 기간이 맞아요.</li>
+<li>세금을 뗀 실수령액을 넣으면 퇴직금이 적게 나와요. 급여명세서의 세전 지급 합계를 넣으세요.</li>
+<li>상여금은 3개월 안에 받은 것만 넣지 마세요. 최근 12개월 동안 받은 정기 상여금을 모두 넣으면 계산기가 3/12만 반영해요.</li>
+<li>3개월 안에 육아휴직 등이 끼어 있으면 고용노동부 퇴직금 계산기의 '근무제외기간' 칸을 쓰세요.</li>
+</ul>
+
+<h2 id="s10">함께 쓰면 좋은 계산기와 글</h2>
+<ul>
+<li><a href="/unemployment/">실업급여 계산기</a>: 그만둔 뒤 받는 금액</li>
+<li><a href="/guide/unemployment-apply/">실업급여 조건과 신청 방법</a>: 고용24 신청 순서</li>
+<li><a href="/annual-leave/">연차 계산기</a>: 남은 연차와 연차수당</li>
+<li><a href="/salary/">연봉 실수령액 계산기</a>: 세금 뗀 월급</li>
+<li><a href="/weekly-holiday-pay/">주휴수당 계산기</a>: 아르바이트 주급</li>
+<li><a href="/insurance4/">4대보험 계산기</a>: 내 몫 보험료</li>
+<li><a href="/date/">날짜 계산기</a>: 일한 날 수 세기</li>
+</ul>
+
 <h2 id="check">한 번 더 확인하세요</h2>
 <div class="checklist" data-check>
 <p class="check-help">눌러서 하나씩 체크해 보세요. 체크한 내용은 어디에도 저장되지 않고, 화면을 닫으면 지워져요.</p>
@@ -135,22 +249,31 @@ el.innerHTML=h;el.classList.add('show');}
 <p class="check-count" aria-live="polite"></p>
 </div>
 
-<h2 id="faq">자주 묻는 질문</h2><dl class="faq"><dt>1년을 못 채우고 그만두면 퇴직금이 없나요?</dt><dd>법으로 정한 퇴직금은 1년 이상 계속 일한 경우에 받아요. 1년이 안 되면 법정 퇴직금 대상이 아니지만, 회사 규정에 따로 정해 두었다면 받을 수 있으니 회사에 확인해 보세요.</dd><dt>퇴직일은 마지막으로 일한 날인가요?</dt><dd>보통 마지막으로 일한 날의 다음 날을 퇴직일로 봐요. 예를 들어 11월 24일까지 일했다면 퇴직일은 11월 25일이고, 평균임금은 그 전날인 11월 24일부터 거꾸로 3개월을 계산해요.</dd><dt>퇴직금은 언제까지 받아야 하나요?</dt><dd>회사는 퇴직한 날부터 14일 안에 퇴직금을 줘야 해요. 특별한 사정이 있으면 서로 합의해서 날짜를 미룰 수 있어요.</dd><dt>계산기 결과와 실제 퇴직금이 다를 수 있나요?</dt><dd>네. 연차수당, 수습 기간, 휴직 기간, 회사 규정 등에 따라 달라질 수 있어요. 이 계산기는 법에 정한 기본 공식으로 계산한 참고 금액이에요.</dd></dl>
+<h2 id="faq">자주 묻는 질문</h2><dl class="faq"><dt>1년을 못 채우고 그만두면 퇴직금이 없나요?</dt><dd>법으로 정한 퇴직금은 1년 이상 계속 일한 경우에 받아요. 1년이 안 되면 법정 퇴직금 대상이 아니지만, 회사 규정에 따로 정해 두었다면 받을 수 있으니 회사에 확인해 보세요.</dd><dt>퇴직일은 마지막으로 일한 날인가요?</dt><dd>보통 마지막으로 일한 날의 다음 날을 퇴직일로 봐요. 예를 들어 11월 24일까지 일했다면 퇴직일은 11월 25일이고, 평균임금은 그 전날인 11월 24일부터 거꾸로 3개월을 계산해요.</dd><dt>퇴직금은 언제까지 받아야 하나요?</dt><dd>회사는 퇴직한 날부터 14일 안에 퇴직금을 줘야 해요. 특별한 사정이 있으면 서로 합의해서 날짜를 미룰 수 있어요.</dd><dt>계산기 결과와 실제 퇴직금이 다를 수 있나요?</dt><dd>네. 연차수당, 수습 기간, 휴직 기간, 회사 규정 등에 따라 달라질 수 있어요. 이 계산기는 법에 정한 기본 공식으로 계산한 참고 금액이에요.</dd><dt>연차수당도 퇴직금 계산에 들어가나요?</dt><dd>퇴직 전년도에 생긴 연차를 못 쓰고 돈으로 받은 수당은 그 금액의 3/12을 평균임금 계산에 넣어요. 퇴직하면서 처음 받게 되는 연차수당은 넣지 않아요.</dd><dt>퇴직금에도 세금이 붙나요?</dt><dd>네. 퇴직소득세가 따로 붙어요. 이 계산기는 세금을 떼기 전 금액이라, 세금은 국세청 홈택스의 퇴직소득 세액계산 프로그램으로 확인하세요.</dd><dt>주 15시간 미만 아르바이트도 퇴직금을 받나요?</dt><dd>4주를 평균해 일주일에 일하기로 정한 시간이 15시간 미만이면 법정 퇴직금 대상이 아니에요. 15시간 이상이고 1년 이상 일했다면 아르바이트도 받아요.</dd><dt>퇴직금을 꼭 IRP 계좌로 받아야 하나요?</dt><dd>원칙은 내가 정한 개인형퇴직연금(IRP) 계좌로 받는 거예요. 55세 이후에 퇴직하거나 금액이 고용노동부 고시 금액 이하인 경우 등은 예외예요.</dd></dl>
 <p>퇴직 뒤 연금을 언제부터 받는지는 <a href="/pension-age/">국민연금 받는 나이 계산기</a>로, 날짜 차이는 <a href="/date/">날짜 계산기</a>로 확인할 수 있어요.</p>
 <h2 id="refs">참고한 공식 자료</h2>
 <ol class="refs">
 <li><a href="https://www.law.go.kr/법령/근로자퇴직급여보장법" target="_blank" rel="noopener">「근로자퇴직급여 보장법」 제4조·제8조·제9조, 국가법령정보센터</a> <small>(2026-11-05 확인)</small></li>
+<li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1023689775" target="_blank" rel="noopener">「근로자퇴직급여 보장법」 제9조(퇴직금의 지급 등), 국가법령정보센터</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1016105257" target="_blank" rel="noopener">「근로자퇴직급여 보장법」 제15조(급여수준), 국가법령정보센터</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1030452337" target="_blank" rel="noopener">「근로자퇴직급여 보장법」 제20조(부담금의 부담수준 및 납입 등), 국가법령정보센터</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033233831" target="_blank" rel="noopener">「근로자퇴직급여 보장법 시행령」 제3조(퇴직금의 중간정산 사유), 국가법령정보센터</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1016103729" target="_blank" rel="noopener">「근로자퇴직급여 보장법 시행령」 제3조의2(개인형퇴직연금 계정 이전 예외 사유), 국가법령정보센터</a> <small>(2026-12-14 확인)</small></li>
 <li><a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener">「근로기준법」 제2조 제1항 제6호·제2항, 국가법령정보센터</a> <small>(2026-11-05 확인)</small></li>
 <li><a href="https://www.moel.go.kr/faq/faqView.do?seqRepeat=89" target="_blank" rel="noopener">고용노동부 자주 하는 질문 「퇴직금 및 평균임금 산정공식」</a> <small>(2026-11-05 확인)</small></li>
+<li><a href="https://www.moel.go.kr/retirementpayCal.do" target="_blank" rel="noopener">고용노동부 「퇴직금 계산」 안내 (상여금·연차수당 가산 예시, 퇴직소득세 안내)</a> <small>(2026-12-14 확인)</small></li>
 <li><a href="https://1350.moel.go.kr/rtmview.do?id=1000325154" target="_blank" rel="noopener">고용노동부 고객상담센터 1350 답변</a> <small>(2026-11-05 확인)</small></li>
-<li><a href="https://www.easylaw.go.kr/" target="_blank" rel="noopener">찾기쉬운 생활법령정보 「퇴직금 지급」</a> <small>(2026-11-05 확인)</small></li>
+<li><a href="https://1350.moel.go.kr/rtmview.do?id=1000237163" target="_blank" rel="noopener">고용노동부 고객상담센터 1350 답변 (연차휴가 미사용수당 3/12 포함 기준)</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=3&amp;cciNo=2&amp;cnpClsNo=1&amp;csmSeq=999&amp;menuType=cnpcls" target="_blank" rel="noopener">찾기쉬운 생활법령정보 「퇴직금 지급」</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=2&amp;cciNo=1&amp;cnpClsNo=1&amp;csmSeq=999&amp;popMenu=ov" target="_blank" rel="noopener">찾기쉬운 생활법령정보 「퇴직금 중간정산」</a> <small>(2026-12-14 확인)</small></li>
+<li><a href="https://www.hometax.go.kr/" target="_blank" rel="noopener">국세청 홈택스 (퇴직소득 세액계산 프로그램)</a> <small>(2026-12-14 확인)</small></li>
 </ol>
 
 <div class="edit-info">
 <p class="edit-k">작성·수정 안내</p>
 <ul>
-<li>처음 쓴 날 2026-11-05 · 마지막 수정 2026-11-12 (읽기 쉽게 먼저 보는 답·차례·체크리스트를 더함, 본문 내용과 숫자는 그대로)</li>
-<li>자료 확인 2026-11-05: 위 공식 자료를 보고 숫자와 기준을 확인했어요.</li>
+<li>처음 쓴 날 2026-11-05 · 마지막 수정 2026-12-14 (근속 연수별 예시 표, 평균임금에 넣는 돈, 퇴직연금 DB·DC 차이, 중간정산 사유, 받을 때 볼 것, 자주 하는 실수, 자주 묻는 질문 5개와 퇴직금 막대그림을 더함. 계산식과 결과는 그대로)</li>
+<li>자료 확인 2026-12-14: 위 공식 자료를 보고 조문과 숫자를 다시 확인했어요.</li>
 <li>공식 자료를 참고해 쉬운 말로 직접 다시 정리했어요. 글을 쓰고 다듬을 때 AI 작성 보조 도구를 사용했고, 숫자와 기준은 공식 자료와 하나씩 대조했어요.</li>
 <li>내 상황(소득, 가입 기간, 가족 구성 등)에 따라 실제 결과는 다를 수 있어요. 중요한 결정은 해당 기관에 꼭 확인하세요.</li>
 <li>든든 생활계산기는 정부 기관과 관계없는 독립 사이트예요. <a href="/editorial/">편집 원칙 보기</a></li>
@@ -161,7 +284,7 @@ el.innerHTML=h;el.classList.add('show');}
 <a class="btn-out" href="/contact/">오류·변경 알리기</a></div>
 </div></main>
 <footer><div class="wrap">
-<div><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a><a href="/editorial/">편집 원칙</a></div>
+<div><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의하기</a><a href="/editorial/">편집 원칙</a><a href="/terms/">이용약관</a></div>
 <p>든든 생활계산기의 계산 결과는 참고용이에요. 연금·세금 등 중요한 결정은 해당 기관에 꼭 다시 확인해 주세요.</p>
 <p>© 2026 든든 생활계산기</p>
 </div></footer>
