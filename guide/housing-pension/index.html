@@ -120,7 +120,7 @@
 <p class="note" id="hpErr" role="alert" hidden></p>
 <div class="result show" id="hpResult" data-autoscroll="live" aria-label="계산 결과">
 <div role="status"><b id="hpBigK">매달 받는 돈</b><p class="big" id="hpBig"></p></div>
-<figure style="margin:18px 0"><figcaption><b>같은 집으로 나이별 매달 받는 돈</b></figcaption>
+<figure style="margin:18px 0"><figcaption><b>같은 집으로 나이별 매달 받는 돈 (단위: 만 원)</b></figcaption>
 <svg id="hpFig" viewBox="0 0 200 156" width="100%" style="display:block;max-width:460px;margin:8px auto 0" role="img" aria-label=""></svg>
 <p id="hpLine"></p></figure>
 <table style="display:table"><thead><tr><th scope="col">내역</th><th scope="col">금액</th></tr></thead><tbody id="hpRows" style="display:table-row-group"></tbody></table>
@@ -280,7 +280,7 @@ function hpCalc(t,age,p){var i=0;while(i<5&&HP_A[i+1]<=age)i++;var exactAge=HP_A
 function hpCap(t,i){var r=HP_D[t][i],p=12;while(p>1&&r[p-2]===r[11])p--;return p;}
 function hpDraw(t,age,p,res){var svg=hpG('hpFig'),vals=HP_A.map(function(a,i){return Math.round(hpRow(t,i,p));}),M=Math.max.apply(null,vals.concat([res.v]))*1.2,base=128,top=26,hgt=base-top;
  var tx=function(x,y,s,c,fw,an,fs){return '<text x="'+x+'" y="'+y+'" fill="'+(c||'#25231f')+'" font-weight="'+(fw||'400')+'"'+(an?' text-anchor="'+an+'"':'')+' font-size="'+(fs||10)+'">'+s+'</text>';};
- var s='<g font-family="system-ui,sans-serif">'+tx(2,12,'시세 '+hpEok(p)+' '+HP_TN[t]+', 나이별 매달 (만 원)','#25231f','700','',10.5);
+ var s='<g font-family="system-ui,sans-serif">'+tx(2,12,'시세 '+hpEok(p)+' · '+({G:'일반주택',N:'노인복지주택',O:'오피스텔'})[t],'#25231f','700','',9.5);
  s+='<line x1="2" y1="'+base+'" x2="198" y2="'+base+'" stroke="#bdb6aa" stroke-width="1"/>';
  vals.forEach(function(v,i){var cx=18+i*33,h=hgt*v/M,sel=res.exactAge&&res.i===i;
   s+='<rect x="'+(cx-11)+'" y="'+(base-h)+'" width="22" height="'+h+'" rx="2" fill="'+(sel?'#e08a2c':'#14634d')+'" opacity="'+(sel||!res.exactAge?1:.55)+'"/>';
